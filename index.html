@@ -1,70 +1,75 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0A0A0A">
-<title>KYRAAN — Заказчикам (офлайн-очередь)</title>
+<title>KYRAAN — Клиент</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#0A0A0A;color:#F5F3EF;font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
-button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}input,textarea{font:inherit;color:#fff}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}input,textarea,select{font:inherit;color:#fff;width:100%;background:#2A2A2A;border:1px solid #333;border-radius:12px;padding:14px;margin-top:8px;outline:none}
+input:focus,textarea:focus{outline:2px solid rgba(232,184,75,.6)}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 110px;min-height:100vh}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 .logo{display:flex;gap:12px;align-items:center}.logo-b{width:40px;height:40px;background:#E8B84B;color:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .logo-t{font-weight:900;font-size:18px;line-height:1}.logo-s{font-size:11px;letter-spacing:.18em;color:#9B9B9B;text-transform:uppercase;margin-top:4px}
-.pill{background:#1E1E1E;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:600}
-.card{background:#1E1E1E;border-radius:16px;padding:16px;margin-top:12px}.card2{background:#2A2A2A;border-radius:12px;padding:14px;margin-top:10px}
+.pill{background:#1E1E1E;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:600;border:1px solid #333}
+.card{background:#1E1E1E;border-radius:16px;padding:16px;margin-top:12px;border:1px solid #2A2A2A}.card2{background:#2A2A2A;border-radius:12px;padding:14px;margin-top:10px}
 h1{font-size:24px;margin:4px 0}.muted{color:#9B9B9B;font-size:13px;line-height:1.4}.small{font-size:12px;color:#9B9B9B}
-input,textarea{width:100%;background:#2A2A2A;border:0;border-radius:12px;padding:14px;margin-top:8px;outline:none}
-input:focus,textarea:focus{outline:2px solid rgba(232,184,75,.6)}
-.btn{width:100%;background:#E8B84B;color:#000;border-radius:12px;padding:15px;font-weight:800;font-size:15px;margin-top:12px}.btn:disabled{opacity:.4}
-.btn-ghost{width:100%;background:#2A2A2A;color:#9B9B9B;border-radius:12px;padding:12px;font-weight:600;margin-top:8px}
-.btn-green{width:100%;background:#2BD46B;color:#000;border-radius:12px;padding:13px;font-weight:800;margin-top:10px}
+.btn{width:100%;background:#E8B84B;color:#000;border-radius:12px;padding:15px;font-weight:800;font-size:15px;margin-top:12px;border:0}
+.btn-ghost{width:100%;background:#2A2A2A;color:#9B9B9B;border-radius:12px;padding:12px;font-weight:600;margin-top:8px;border:1px solid #333}
+.btn-green{width:100%;background:#2BD46B;color:#000;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
+.btn-wa{width:100%;background:#25D366;color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
+.btn-blue{width:100%;background:#4A9EFF;color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
 .btn-red{width:100%;background:transparent;border:2px solid #FF6B6B;color:#FF6B6B;border-radius:12px;padding:12px;font-weight:800;margin-top:10px}
 .row{display:flex;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.chip{border-radius:999px;padding:9px 14px;background:#1E1E1E;color:#9B9B9B;font-size:13px;font-weight:600;white-space:nowrap}.chip.on{background:#E8B84B;color:#000}
-.taxi-hero{background:linear-gradient(135deg,#E8B84B,#FFB84D);color:#000;border-radius:20px;padding:20px;display:flex;gap:12px;align-items:center;margin-top:14px;text-align:left;width:100%}
-.svc{display:flex;gap:12px;align-items:center;width:100%;text-align:left}.svc-ic{width:48px;height:48px;min-width:48px;background:#2A2A2A;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:22px}
-.sub{width:100%;background:#2A2A2A;border-radius:12px;padding:13px;text-align:left;font-weight:600;margin-top:8px;color:#fff}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#0A0A0A;padding:8px 12px 12px}.nav-in{max-width:560px;margin:0 auto;background:#1E1E1E;border-radius:16px;padding:8px;display:flex}
-.nav button{flex:1;padding:8px 2px;font-size:11px;font-weight:700;color:#9B9B9B;border-radius:12px}.nav button.on{background:#2A2A2A;color:#fff}
-.toast{background:#1E1E1E;border-radius:16px;padding:14px;margin:12px 0;font-size:13px;display:flex;gap:8px}
-.radar{background:radial-gradient(circle at 50% 18%,rgba(43,212,107,.22),rgba(2,18,10,.98) 58%),#02100a;border:2px solid rgba(43,212,107,.72);border-radius:24px;padding:28px;text-align:center;margin-top:14px}
-.circle{width:200px;height:200px;border-radius:999px;border:2px solid #2bd46b;margin:0 auto;position:relative;background:radial-gradient(circle,rgba(43,212,107,.18),rgba(0,28,14,.95) 62%,#010805);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.sweep{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(43,212,107,.88),rgba(43,212,107,.28) 58deg,transparent 78deg);animation:spin 3.2s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.6);opacity:.5}}
-.dot{width:16px;height:16px;background:#59ff9b;border-radius:999px;position:relative;z-index:2;animation:pulse 1.8s infinite}
-.badge{display:inline-block;background:#15281D;color:#2BD46B;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800}
-.badge-warn{background:#2A2415;color:#E8B84B}
+.chip{border-radius:999px;padding:9px 14px;background:#1E1E1E;color:#9B9B9B;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid #333;margin: 4px;}
+.chip.on{background:#E8B84B;color:#000;border-color:#E8B84B}
+.svc{display:flex;gap:12px;align-items:center;width:100%;text-align:left}.svc-ic{width:48px;height:48px;min-width:48px;background:#2A2A2A;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#0A0A0A;padding:8px 12px 12px;z-index:100}.nav-in{max-width:560px;margin:0 auto;background:#1E1E1E;border-radius:16px;padding:8px;display:flex;border:1px solid #2A2A2A}
+.nav button{flex:1;padding:8px 2px;font-size:10px;font-weight:700;color:#9B9B9B;border-radius:12px}.nav button.on{background:#2A2A2A;color:#fff}
+.toast{background:#1E1E1E;border-radius:16px;padding:14px;margin:12px 0;font-size:13px;display:flex;gap:8px;border:1px solid #2BD46B;color:#2BD46B;position:fixed;bottom:80px;left:16px;right:16px;z-index:1000}
+.badge{display:inline-block;background:#15281D;color:#2BD46B;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;border:1px solid #2BD46B}
+.badge-warn{background:#2A2415;color:#E8B84B;border:1px solid #E8B84B}
 .price{color:#E8B84B;font-weight:900;font-size:22px}
 .hidden{display:none!important}
 label{font-size:12px;color:#9B9B9B;display:block;margin-top:12px}
 .err{color:#FF6B6B;font-size:13px;margin-top:8px;line-height:1.4}
-.ok{color:#2BD46B;font-size:13px;margin-top:8px}
 .flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .netbar{position:fixed;top:0;left:0;right:0;z-index:999;background:#FF6B6B;color:#000;text-align:center;font-size:12px;font-weight:800;padding:6px;display:none}
 .netbar.show{display:block}
+
+/* === MARKET TABS === */
+.sub-tabs{display:flex;gap:8px;margin:12px 0 4px}
+.sub-tab{flex:1;padding:12px;border-radius:12px;background:#1E1E1E;color:#9B9B9B;font-weight:700;font-size:14px;text-align:center;border:1px solid #333}
+.sub-tab.on{background:#E8B84B;color:#000;border-color:#E8B84B}
+
+/* === AUTO PARTS === */
+.mk-search{display:flex;align-items:center;background:#1E1E1E;border-radius:12px;padding:10px 14px;gap:10px;margin-top:10px;border:1px solid #333}
+.mk-search input{background:transparent;border:0;margin:0;padding:0;flex:1}
+.mk-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mk-cat{aspect-ratio:1.5;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:14px;cursor:pointer;position:relative;overflow:hidden;color:#fff;background:#2A2A2A;border:1px solid #333}
+.mk-cat span{position:relative;z-index:1}
+.mk-cat__emoji{position:absolute;top:10px;right:12px;font-size:24px;z-index:1;opacity:.9}
+
+.mk-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.mk-card{background:#1E1E1E;border-radius:14px;padding:16px;display:flex;flex-direction:column;border:1px solid #333}
+.mk-card__header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.mk-card__title{font-weight:800;font-size:16px;line-height:1.2}
+.mk-card__price{font-weight:900;font-size:18px;color:#E8B84B;text-align:right}
+.mk-card__loc{font-size:13px;color:#9B9B9B;margin-top:4px;line-height:1.4}
+.mk-card__loc b{color:#F5F3EF}
+.mk-card__brands{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mk-brand{font-size:11px;background:#2A2A2A;padding:4px 8px;border-radius:6px;color:#9B9B9B;border:1px solid #333}
+.mk-card__actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mk-card__actions a{padding:12px;margin:0;font-size:14px}
+.mk-card__actions button{padding:12px;margin:0;font-size:14px}
+.mk-empty{text-align:center;padding:40px 20px;color:#9B9B9B;font-size:14px;grid-column:1/-1}
+
+/* === MODAL === */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; }
+.modal-content { background: #1A1A1A; width: 100%; max-width: 560px; border-radius: 24px 24px 0 0; padding: 24px; border: 1px solid #333; border-bottom: 0; max-height: 90vh; overflow-y: auto; }
+.modal-close { position: absolute; top: 16px; right: 16px; font-size: 24px; color: #9B9B9B; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -74,17 +79,26 @@ label{font-size:12px;color:#9B9B9B;display:block;margin-top:12px}
   <div class="logo"><div class="logo-b">K</div><div><div class="logo-t">KYRAAN</div><div class="logo-s" id="tabLabel">Главная</div></div></div>
   <div style="display:flex;gap:8px"><button class="pill" id="phonePill" onclick="logout()">📞 Выйти</button></div>
 </header>
-<div id="toast"></div>
 <div id="app"></div>
-<div id="debug" style="margin-top:16px;font-size:11px;color:#666;white-space:pre-wrap"></div>
 </div>
+
+<!-- НИЖНЕЕ МЕНЮ -->
 <nav class="nav"><div class="nav-in">
   <button data-tab="home" onclick="go('home')">🏠<br>Главная</button>
-  <button data-tab="taxi" onclick="go('taxi')">🚖<br>Такси</button>
-  <button data-tab="workers" onclick="go('workers')">👷<br>Рабочие</button>
   <button data-tab="market" onclick="go('market')">🛍️<br>Маркет</button>
+  <button data-tab="taxi" onclick="go('taxi')">🚕<br>Межгород</button>
+  <button data-tab="ads" onclick="go('ads')">📢<br>Доска</button>
   <button data-tab="orders" onclick="go('orders')">📦<br>Заказы</button>
 </div></nav>
+
+<!-- МОДАЛЬНОЕ ОКНО ДОСТАВКИ -->
+<div id="deliveryModal" class="modal-overlay hidden" onclick="if(event.target===this) closeDelivery()">
+  <div class="modal-content" style="position:relative">
+    <div class="modal-close" onclick="closeDelivery()">×</div>
+    <div id="deliveryBody"></div>
+  </div>
+</div>
+
 <script>
 var SUPA_URL='https://eevkhnenjrskpupvtkgi.supabase.co';
 var SUPA_KEY='sb_publishable_6tNocMb7Mv9HqcjVaKxDDQ_PfK1DkXe';
@@ -94,24 +108,27 @@ function digits(v){return String(v||'').replace(/\D/g,'');}
 function normPhone(v){if(!v)return'';if(v.indexOf('+996')===0)return '+996'+digits(v.slice(4)).slice(0,9);var d=digits(v);if(!d)return'';if(d.indexOf('996')===0)d=d.slice(3);else if(d[0]==='0')d=d.slice(1);return '+996'+d.slice(0,9);}
 function validPhone(v){return /^\+996\d{9}$/.test(v);}
 function getUser(){try{var r=localStorage.getItem(KEY);if(!r)return null;var p=JSON.parse(r);return validPhone(p.phone)?p:null;}catch(e){return null;}}
-function toast(m){document.getElementById('toast').innerHTML='<div class="toast">✅ '+esc(m)+'</div>';setTimeout(function(){document.getElementById('toast').innerHTML='';},5000);}
+function toast(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.className='toast';t.innerHTML='✅ '+esc(m);setTimeout(function(){t.className='hidden';},5000);}
 function logout(){localStorage.removeItem(KEY);render();}
 function getQueue(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]');}catch(e){return [];}}
 function setQueue(q){localStorage.setItem(QKEY,JSON.stringify(q));}
-function updateNetBar(){var bar=document.getElementById('netbar');var q=getQueue();if(!navigator.onLine||q.length>0){bar.classList.add('show');bar.textContent=q.length?('⏳ В очереди: '+q.length+' заявок — уйдут сами, как появится интернет'):'⚠️ НЕТ ИНТЕРНЕТА — заявки сохраняются в телефоне и уйдут сами';}else{bar.classList.remove('show');}}
+function updateNetBar(){var bar=document.getElementById('netbar');var q=getQueue();if(!navigator.onLine||q.length>0){bar.classList.add('show');bar.textContent=q.length?('⏳ В очереди: '+q.length+' заявок — уйдут сами'):'⚠️ НЕТ ИНТЕРНЕТА';}else{bar.classList.remove('show');}}
 window.addEventListener('online',function(){updateNetBar();flushQueue();});
 window.addEventListener('offline',updateNetBar);
-// --- Supabase с таймаутом 8 сек ---
 function supa(path,method,body){
   var ctrl=new AbortController(); var timer=setTimeout(function(){ctrl.abort();},8000);
-  return fetch(SUPA_URL+'/rest/v1/'+path,{method:method||'GET',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:body?JSON.stringify(body):undefined,signal:ctrl.signal}).then(function(r){clearTimeout(timer);return r.json().then(function(j){if(!r.ok)throw new Error('Supabase '+r.status+': '+((j&&j.message)||JSON.stringify(j).slice(0,120)));return j;});}).catch(function(e){clearTimeout(timer);if(e.name==='AbortError')throw new Error('Таймаут 8 сек — медленный интернет');throw new Error(e.message||'Failed to fetch');});
+  return fetch(SUPA_URL+'/rest/v1/'+path,{method:method||'GET',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:body?JSON.stringify(body):undefined,signal:ctrl.signal}).then(function(r){clearTimeout(timer);return r.json().then(function(j){if(!r.ok)throw new Error('Supabase '+r.status+': '+((j&&j.message)||JSON.stringify(j).slice(0,120)));return j;});}).catch(function(e){clearTimeout(timer);if(e.name==='AbortError')throw new Error('Таймаут 8 сек');throw new Error(e.message||'Failed to fetch');});
 }
-// --- ОФФЛАЙН-ОЧЕРЕДЬ: главное исправление Failed to fetch ---
 function sendOrderSmart(payload, onOk, onQueued){
   return supa('orders','POST',[payload]).then(function(j){if(onOk)onOk(j);return j;}).catch(function(e){
-    // Любая ошибка сети -> сохраняем в очередь, НЕ теряем заявку
-    var q=getQueue(); q.push({payload:payload,created_at:new Date().toISOString(),error:e.message}); setQueue(q); updateNetBar();
-    if(onQueued)onQueued(e); else toast('Нет интернета — заявка сохранена, уйдёт сама');
+    var isNetwork = e.message.indexOf('Failed to fetch')>=0 || e.message.indexOf('fetch failed')>=0 || e.message.indexOf('Таймаут')>=0 || e.message.indexOf('network')>=0;
+    if(isNetwork){
+      var q=getQueue(); q.push({payload:payload,created_at:new Date().toISOString(),error:e.message}); setQueue(q); updateNetBar();
+      if(onQueued)onQueued(e); else toast('Нет интернета — заявка сохранена ⏳');
+    } else {
+      alert('Сервер не принял заявку:\n\n' + e.message);
+      if(onQueued)onQueued(e);
+    }
     return null;
   });
 }
@@ -123,23 +140,85 @@ function flushQueue(){
 setInterval(flushQueue,15000);
 setInterval(updateNetBar,5000);
 
+// ==== ИКОНКИ И УСЛУГИ ====
 var SERVICES={evacuator:'Эвакуатор',manipulator:'Манипулятор',cargo:'Грузоперевозки',plumber:'Сантехник',electrician:'Электрик',cleaning:'Клининг',welder:'Сварщик',fridge:'Ремонт холодильника',washer:'Ремонт стиральной',tv:'Телемастер',hour:'Мастер на час'};
+var SERVICE_ICONS = {
+  evacuator:'🛻', manipulator:'🏗️', cargo:'🚚',
+  plumber:'🚰', electrician:'⚡', cleaning:'✨', welder:'🔥',
+  fridge:'❄️', washer:'🧺', tv:'📺', hour:'🧰'
+};
+var HUNTER_02 = ['plumber','electrician','cleaning','welder','fridge','washer','tv','hour'];
+
 var SUBS={evacuator:['Sprinter','Sprinter+прицеп','Atego','Atego+прицеп'],manipulator:['3т','5т','8т','10т'],cargo:['Porter','Sprinter 1-скат','1-скатная будка','1-скатный бортовой','Sprinter 2-скат','2-скатная будка','2-скатный бортовой','Гигант бортовой','Гигант будка']};
-var TARIFFS={econom:{label:'Эконом',emoji:'🚕',base:60,perKm:15,min:120,color:'#2BD46B'},comfort:{label:'Комфорт',emoji:'🚙',base:80,perKm:22,min:180,color:'#E8B84B'},universal:{label:'Универсал',emoji:'🚐',base:70,perKm:20,min:160,color:'#4A9EFF'},minivan:{label:'Минивэн',emoji:'🚌',base:90,perKm:25,min:200,color:'#A78BFA'}};
 var CATS=[{id:'intl',label:'Международная'},{id:'domestic',label:'Внутренняя'},{id:'agro',label:'Агропродукция'},{id:'buy',label:'Куплю'},{id:'sell',label:'Продам'}];
-var tab='home', openSvc=null, formSvc=null, formSub='', pointA='', pointB='', taxiA=null, taxiB=null, taxiTariff='econom', taxiRoute=null, activeTaxi=null, workers=[], marketAds=[], marketFilter='all', marketView='list', marketActive=null, myOrders=[], radarOrder=null;
-function go(t){tab=t;document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});document.getElementById('tabLabel').textContent={home:'Главная',taxi:'Такси',workers:'Рабочие',market:'Маркет',orders:'Мои заказы'}[t]||'Главная';render();}
+
+// ==== ДАННЫЕ МАРКЕТА ====
+var MK_ORIGINS = [
+  { id:'japan',  label:'🇯🇵 Японские', brands:['Toyota','Lexus','Honda','Acura','Nissan','Infiniti','Mazda','Subaru','Mitsubishi','Suzuki','Isuzu','Daihatsu'] },
+  { id:'china',  label:'🇨🇳 Китайские', brands:['Changan','Chery','Haval','Geely','BYD','Exeed','Jetour','Omoda','Jaecoo','Tank','Great Wall','FAW','Dongfeng','JAC','Lifan','Voyah','Li Auto'] },
+  { id:'europe', label:'🇪🇺 Европейские', brands:['BMW','Audi','Mercedes','Volkswagen','Skoda','Renault','Peugeot','Citroen','Opel','Land Rover','Jaguar','Volvo','Porsche','Mini','Fiat','Seat','Alfa Romeo'] },
+  { id:'usa',    label:'🇺🇸 Американские', brands:['Chevrolet','Ford','Jeep','Dodge','Chrysler','Cadillac','Lincoln','Tesla','RAM'] },
+  { id:'russia', label:'🇷🇺 Российские / СНГ', brands:['Lada (ВАЗ)','Нива','КАМАЗ','ГАЗ','УАЗ','Москвич','Daewoo (Uz)','Ravon'] },
+  { id:'truck',  label:'🚛 Грузовые', brands:['Howo','Shacman','Sitrak','FAW','Foton','JAC','Dongfeng','Volvo','Scania','MAN','Mercedes Actros','DAF','Isuzu','Hino','Sany','Renault Trucks','Iveco','КАМАЗ'] },
+  { id:'special',label:'🚜 Спецтехника', brands:['Komatsu','JCB','Caterpillar','XCMG','Hitachi','Kobelco','Doosan','Hyundai','Zoomlion','Liugong','Sany'] },
+  { id:'razbor', label:'🔧 Разбор (Геология)', brands:['Toyota','Lexus','Honda','Acura','Nissan','Infiniti','Mazda','Subaru','Mitsubishi','Suzuki','Isuzu','Daihatsu','Changan','Chery','Haval','Geely','BYD','Exeed','Jetour','Omoda','Tank','Great Wall','FAW','Dongfeng','JAC','Lifan','Voyah','Li Auto','BMW','Audi','Mercedes','Volkswagen','Skoda','Renault','Peugeot','Citroen','Opel','Land Rover','Jaguar','Volvo','Porsche','Mini','Fiat','Seat','Alfa Romeo','Chevrolet','Ford','Jeep','Dodge','Chrysler','Cadillac','Tesla','Lada (ВАЗ)','Нива','ГАЗ','УАЗ'] },
+  { id:'consum', label:'🛢️ Расходники (Универсальные)', brands:[] }
+];
+
+var MK_SELLERS = [
+  { id:1, name:'Кудайберген', sector:'Б', row:4, container:46, district:'Аламедин', phone:'+996555123456', origin:'japan', brands:['Toyota','Lexus','Nissan'], items:['Генераторы', 'Стартеры', 'Фары'], priceHint:'от 1000 сом' },
+  { id:2, name:'Азамат', sector:'А', row:2, container:12, district:'Асанбай', phone:'+996777987654', origin:'europe', brands:['BMW','Audi','Mercedes'], items:['Двигатели', 'Подвеска', 'Кузовные детали'], priceHint:'от 2500 сом' },
+  { id:3, name:'Нурлан', sector:'Г', row:1, container:5, district:'Тунгуч', phone:'+996700111222', origin:'china', brands:['Changan','Haval','Chery'], items:['Расходники', 'Оптика', 'Бамперы'], priceHint:'от 800 сом' },
+  { id:4, name:'Бакыт', sector:'В', row:5, container:88, district:'Лебединовка', phone:'+996500333444', origin:'russia', brands:['Lada (ВАЗ)','Нива','КАМАЗ'], items:['Запчасти на ВАЗ', 'Грузовые запчасти'], priceHint:'от 300 сом' },
+  { id:5, name:'Эрлан', sector:'Д', row:3, container:15, district:'10 мкр', phone:'+996555999888', origin:'consum', brands:[], items:['Масла', 'Фильтры', 'Свечи', 'Химия'], priceHint:'от 150 сом' },
+  { id:6, name:'Талант', sector:'Е', row:1, container:10, district:'Ак-Орго', phone:'+996700555444', origin:'truck', brands:['Howo','Shacman','Volvo','Sitrak','DAF'], items:['Запчасти на тягачи', 'Рессоры', 'Тормозные колодки'], priceHint:'от 1500 сом' },
+  { id:7, name:'Мурат', sector:'Ж', row:2, container:33, district:'Кант', phone:'+996555777666', origin:'special', brands:['Komatsu','JCB','Caterpillar'], items:['Гидравлика', 'Фильтры', 'Ремни'], priceHint:'от 3000 сом' },
+  { id:8, name:'Айбек (Разбор)', sector:'З', row:6, container:7, district:'Аламедин', phone:'+996777111333', origin:'razbor', brands:['Toyota','Honda','BMW','Subaru','Nissan','Mitsubishi'], items:['Контрактные двигатели', 'АКПП', 'Кузов'], priceHint:'от 5000 сом' },
+  { id:9, name:'Акыл', sector:'В', row:3, container:42, district:'Тунгуч', phone:'+996500999111', origin:'japan', brands:['Toyota','Honda'], items:['Кузовные детали', 'Оптика'], priceHint:'от 1200 сом' },
+  { id:10, name:'Сергей', sector:'А', row:1, container:3, district:'Лебединовка', phone:'+996555222111', origin:'usa', brands:['Chevrolet','Ford','Jeep'], items:['Двигатели', 'Мосты', 'Раздатки'], priceHint:'от 4000 сом' }
+];
+
+var CITIES = [
+  'Бишкек', 'Ош', 'Джалал-Абад', 'Баткен', 'Талас', 'Нарын', 'Каракол', 
+  'Чолпон-Ата', 'Балыкчы', 'Боконбаево', 'Ат-Башы', 'Ак-Талаа', 'Жумгал', 
+  'Кочкор', 'Токмок', 'Кант', 'Кара-Балта', 'Узген', 'Кара-Куль', 'Таш-Кумыр', 
+  'Кызыл-Кия', 'Сулюкта', 'Исфана', 'Кербен', 'Тюп', 'Жети-Огуз', 'Чаек', 'Каджи-Сай'
+];
+
+// ==== СОСТОЯНИЕ ====
+var tab='home';
+var formSvc=null, formSub='', pointA='', pointB='';
+var marketSubTab='auto', mkOrigin=null, mkBrand=null, mkSearch='';
+var currentDeliverySeller=null, currentDeliveryDistrict='';
+var adsView='list', adsActive=null, adsFilter='all';
+var taxiView='list';
+var pickedAdCat = null;
+var marketAdsView = 'list';
+
+function go(t){
+  tab=t;
+  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});
+  document.getElementById('tabLabel').textContent={home:'Главная',market:'Маркет',taxi:'Межгород',ads:'Доска',orders:'Мои заказы'}[t]||'Главная';
+  render();
+}
+
 function render(){
   updateNetBar();
   var u=getUser(); var app=document.getElementById('app');
   document.getElementById('phonePill').textContent=u?(u.phone+' · Выйти'):'Войти';
-  if(!u){app.innerHTML='<div style="text-align:center;margin-top:28px"><div class="logo-b" style="width:64px;height:64px;font-size:26px;margin:0 auto">K</div><h1 style="font-size:26px;margin-top:18px">Добро пожаловать</h1><p class="muted">Зарегистрируйтесь по номеру телефона</p></div><div class="card"><label>Телефон * · +996</label><input id="regPhone" value="+996" inputmode="tel" placeholder="+996 704 644 876"><div class="small" style="margin-top:6px">+996 и 9 цифр</div><label>Ваше имя (по желанию)</label><input id="regName" placeholder="Например, Азамат"><div id="regErr" class="err"></div><button class="btn" onclick="doReg()">Зарегистрироваться</button><p class="small" style="text-align:center;margin-top:10px">Регистрируясь, вы соглашаетесь с условиями KYRAAN</p></div>';return;}
-  if(tab==='home')renderHome(u,app);
-  else if(tab==='taxi')renderTaxi(u,app);
-  else if(tab==='workers')renderWorkers(u,app);
-  else if(tab==='market')renderMarket(u,app);
-  else if(tab==='orders')renderOrders(u,app);
+  
+  if(!u){
+    app.innerHTML='<div style="text-align:center;margin-top:28px"><div class="logo-b" style="width:64px;height:64px;font-size:26px;margin:0 auto">K</div><h1 style="font-size:26px;margin-top:18px">Добро пожаловать</h1><p class="muted">Зарегистрируйтесь по номеру телефона</p></div><div class="card"><label>Телефон * · +996</label><input id="regPhone" value="+996" inputmode="tel" placeholder="+996 704 644 876"><div class="small" style="margin-top:6px">+996 и 9 цифр</div><label>Ваше имя (по желанию)</label><input id="regName" placeholder="Например, Азамат"><div id="regErr" class="err"></div><button class="btn" onclick="doReg()">Зарегистрироваться</button></div>';
+    return;
+  }
+  
+  if(tab==='home') renderHome(u,app);
+  else if(tab==='market') renderMarket(u,app);
+  else if(tab==='taxi') renderTaxi(u,app);
+  else if(tab==='ads') renderAds(u,app);
+  else if(tab==='orders') renderOrders(u,app);
 }
+
 function doReg(){
   var ph=normPhone(document.getElementById('regPhone').value);
   if(!validPhone(ph)){document.getElementById('regErr').textContent='Введите +996 и 9 цифр';return;}
@@ -148,81 +227,1121 @@ function doReg(){
   sendOrderSmart({client_phone:ph,service_id:'registration',hunter:'CLIENT',status:'REGISTERED',address:name},null,null);
   toast('Добро пожаловать!');render();
 }
+
+// ==== ГЛАВНАЯ ====
 function renderHome(u,app){
-  var q=getQueue();
-  var queueBanner=q.length?'<div class="card" style="border:1px solid #E8B84B"><b>⏳ В очереди: '+q.length+' заявок</b><div class="muted">Нет интернета — уйдут сами. Не удаляйте приложение.</div><button class="btn-ghost" onclick="flushQueue()">🔄 Попробовать отправить сейчас</button></div>':'';
-  if(radarOrder){
-    app.innerHTML=queueBanner+'<div class="card"><div class="flex-between"><div><span class="badge">🔍 Поиск исполнителя</span><div style="font-weight:800;margin-top:6px">'+esc(radarOrder.title)+'</div></div><button class="pill" onclick="cancelRadar()">Отменить</button></div></div><div class="radar"><div class="circle"><div class="sweep"></div><div class="dot"></div></div><p style="color:#8affbc;font-weight:900;letter-spacing:.18em;font-size:12px;margin-top:18px">РАДАР АКТИВЕН</p><h2 style="color:#5dff9b;font-size:27px;margin:10px 0">Заявка отправлена</h2><div style="background:rgba(1,18,9,.72);border:1px solid rgba(43,212,107,.35);border-radius:16px;padding:18px;text-align:left"><div style="font-weight:900;font-size:18px">'+esc(radarOrder.title)+'</div><div style="color:#b8ffcf;font-weight:700;margin-top:8px">Телефон: '+esc(u.phone)+'</div>'+(radarOrder.a?'<div style="margin-top:8px">Откуда: '+esc(radarOrder.a)+'</div>':'')+(radarOrder.b?'<div>Куда: '+esc(radarOrder.b)+'</div>':'')+'</div><p style="color:#b8ffcf;font-weight:600">Исполнитель перезвонит.</p><button class="btn" style="background:transparent;border:2px solid #2bd46b;color:#5dff9b" onclick="cancelRadar()">Отменить заявку</button></div>';return;
-  }
+  var marketBtn='<button class="card" style="width:100%;text-align:left;border:1px solid #E8B84B" onclick="go(\'market\')"><div class="flex-between"><div><b style="font-size:16px">🛍️ Маркет</b><div class="muted" style="margin-top:4px">Автозапчасти · Кудайберген</div></div><span class="badge-warn badge">Новое</span></div></button>';
+  var workersBtn='<button class="card" style="width:100%;text-align:left" onclick="renderWorkersPage()"><div class="flex-between"><div><b style="font-size:16px">👷 Рабочие</b><div class="muted" style="margin-top:4px">Разнорабочие и грузчики</div></div>›</div></button>';
+  
   var h1='<h1>Что нужно?</h1><p class="muted">Зашёл, выбрал — и всё.</p>';
-  var taxiBtn='<button class="taxi-hero" onclick="go(\'taxi\')"><span style="font-size:40px">🚖</span><span style="flex:1"><span style="display:block;font-weight:900;font-size:18px">Бишкек Такси</span><span style="display:block;font-size:12px;opacity:.7">Посадка + километраж</span><span style="font-size:11px;opacity:.6">Без комиссии для водителя</span></span>→</button>';
-  var ordersBtn='<button class="card" style="width:100%;text-align:left" onclick="go(\'orders\')">📦 <b>Мои заказы</b><div class="muted">Нажмите, чтобы посмотреть статусы</div></button>';
-  var h01='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">HUNTER 01 · СПЕЦТЕХНИКА</b><span class="pill">3 услуги</span></div>';
-  var h01list=['evacuator','manipulator','cargo'].map(function(id){var subs=SUBS[id];return '<div class="card"><button class="svc" onclick="toggleSvc(\''+id+'\')"><span class="svc-ic">🚚</span><span style="flex:1"><b>'+SERVICES[id]+'</b><div class="muted">'+subs.length+' вариантов</div></span>▼</button>'+(openSvc===id?subs.map(function(s){return '<button class="sub" onclick="openForm(\''+id+'\',\''+esc(s)+'\')">'+esc(s)+'</button>';}).join(''):'')+(formSvc===id?formHtml():'')+'</div>';}).join('');
-  var h02='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">HUNTER 02 · МАСТЕРА</b><span class="pill">8 услуг</span></div>';
-  var h02list=['plumber','electrician','cleaning','welder','fridge','washer','tv','hour'].map(function(id){return '<div class="card"><button class="svc" onclick="openForm(\''+id+'\',\''+SERVICES[id]+'\')"><span class="svc-ic">🔧</span><span style="flex:1"><b>'+SERVICES[id]+'</b><div class="muted">Нажмите — зашёл, выбрал</div></span>›</button>'+(formSvc===id?formHtml():'')+'</div>';}).join('');
-  app.innerHTML=queueBanner+h1+taxiBtn+ordersBtn+h01+h01list+h02+h02list;
+  
+  var h01='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">СПЕЦТЕХНИКА</b></div>';
+  var h01list=['evacuator','manipulator','cargo'].map(function(id){return '<div class="card"><button class="svc" onclick="openForm(\''+id+'\',\''+SERVICES[id]+'\')"><span class="svc-ic">'+(SERVICE_ICONS[id]||'🛠️')+'</span><span style="flex:1"><b>'+SERVICES[id]+'</b></span>›</button>'+(formSvc===id?formHtml():'')+'</div>';}).join('');
+  
+  var h02='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">МАСТЕРА</b></div>';
+  var h02list=HUNTER_02.map(function(id){return '<div class="card"><button class="svc" onclick="openForm(\''+id+'\',\''+SERVICES[id]+'\')"><span class="svc-ic">'+(SERVICE_ICONS[id]||'🛠️')+'</span><span style="flex:1"><b>'+SERVICES[id]+'</b></span>›</button>'+(formSvc===id?formHtml():'')+'</div>';}).join('');
+  
+  app.innerHTML=h1+marketBtn+workersBtn+h01+h01list+h02+h02list;
 }
-function toggleSvc(id){openSvc=openSvc===id?null:id;render();}
-function openForm(id,sub){formSvc=id;formSub=sub;pointA='';pointB='';render();}
-function formHtml(){return '<div class="card2"><b>Оформление — '+esc(SERVICES[formSvc])+(formSub&&formSub!==SERVICES[formSvc]?' · '+esc(formSub):'')+'</b><div class="small" style="margin-top:8px">📞 '+esc(getUser().phone)+'</div><label>Точка А (по желанию)</label><input id="formA" value="'+esc(pointA)+'" placeholder="Откуда" oninput="pointA=this.value"><label>Точка Б (по желанию)</label><input id="formB" value="'+esc(pointB)+'" placeholder="Куда" oninput="pointB=this.value"><div id="formErr" class="err"></div><div id="formOk" class="ok"></div><button class="btn" onclick="submitService()">Отправить заявку</button><button class="btn-ghost" onclick="formSvc=null;render()">Отмена</button></div>';}
-function submitService(){
-  var u=getUser();var addr=[pointA,pointB].filter(Boolean).join(' → ')||'Уточнить у клиента';
-  var payload={client_phone:u.phone,service_id:formSvc,hunter:(['plumber','electrician','cleaning','welder','fridge','washer','tv','hour'].indexOf(formSvc)>=0)?'HUNTER_02':'HUNTER_01',status:'NEW',address:addr,variant_id:formSub};
-  var title=SERVICES[formSvc]+(formSub?' · '+formSub:'');
-  // Сначала показываем радар сразу, не ждём сеть
-  radarOrder={id:'local-'+Date.now(),title:title,a:pointA,b:pointB,queued:true}; formSvc=null; render();
-  sendOrderSmart(payload,function(j){radarOrder.id=j&&j[0]&&j[0].id;radarOrder.queued=false;toast('Заявка отправлена ✅');render();},function(e){toast('Сохранено в телефоне — уйдёт при интернете ⏳');document.getElementById('debug').textContent='Диагностика: '+e.message+' | online='+navigator.onLine;});
+
+function openForm(id,sub){
+  formSvc=id;
+  formSub=(SUBS[id] && SUBS[id].length>0) ? SUBS[id][0] : ''; 
+  pointA='';
+  pointB='';
+  render();
 }
-function cancelRadar(){if(!radarOrder)return;if(!String(radarOrder.id).startsWith('local-')){supa('orders?id=eq.'+radarOrder.id,'PATCH',{status:'CANCELLED'}).catch(function(){});}else{var q=getQueue();q=q.filter(function(x){return x.payload.service_id!==formSvc;});setQueue(q);}radarOrder=null;toast('Заявка отменена');render();}
-function renderTaxi(u,app){
-  if(activeTaxi){
-    var st=activeTaxi.taxi_stage||'searching';var label={searching:'Ищем водителя',assigned:'Водитель едет к вам',arrived:'Водитель на месте',riding:'В пути',done:'Завершено',cancelled:'Отменено'}[st]||'В работе';
-    var icon={searching:'🔍',assigned:'🚕',arrived:'📍',riding:'🛣',done:'🏁',cancelled:'✖'}[st]||'🚖';
-    app.innerHTML='<button onclick="go(\'home\')" class="muted">← На главную</button><div class="card" style="text-align:center"><div style="font-size:44px">'+icon+'</div><h2>'+label+'</h2>'+(activeTaxi.price_som?'<div class="price">'+activeTaxi.price_som+' сом</div>':'')+'<div class="muted">'+esc(activeTaxi.variant_id||'')+' · '+esc(activeTaxi.distance_km||'')+' км</div></div><div class="card"><b>Маршрут</b><div style="margin-top:8px;font-size:13px">Откуда: <b>'+esc((activeTaxi.address||'').split(' → ')[0]||'')+'</b></div><div style="font-size:13px">Куда: <b>'+esc((activeTaxi.address||'').split(' → ')[1]||'')+'</b></div></div>'+((st==='searching'||st==='assigned')?'<button class="btn-red" onclick="cancelTaxi()">Отменить заказ</button>':'')+'<button class="btn-ghost" onclick="activeTaxi=null;go(\'home\')">Вернуться</button>';return;
+
+function formHtml(){
+  var isMaster = HUNTER_02.indexOf(formSvc) >= 0;
+  
+  var subsHtml = '';
+  if (SUBS[formSvc]) {
+    subsHtml = '<div style="margin-top:12px"><label style="margin-top:0">Выберите тип/тоннаж *</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' + 
+      SUBS[formSvc].map(function(s){
+        return '<button class="chip '+(formSub===s?'on':'')+'" onclick="formSub=\''+s+'\';render()">'+s+'</button>';
+      }).join('') + '</div></div>';
   }
-  var tariffHtml=Object.keys(TARIFFS).map(function(id){var t=TARIFFS[id];return '<button onclick="taxiTariff=\''+id+'\';render()" style="background:'+(taxiTariff===id?t.color+'22':'#2A2A2A')+';border-radius:12px;padding:12px;text-align:left;box-shadow:'+(taxiTariff===id?'0 0 0 2px '+t.color:'none')+'"><div style="font-size:18px">'+t.emoji+'</div><div style="font-weight:800;font-size:13px;margin-top:4px">'+t.label+'</div><div class="small">'+t.base+' + '+t.perKm+'/км</div></button>';}).join('');
-  var price=taxiRoute?Math.max(TARIFFS[taxiTariff].min,Math.round((TARIFFS[taxiTariff].base+taxiRoute.km*TARIFFS[taxiTariff].perKm)/10)*10):null;
-  app.innerHTML='<button onclick="go(\'home\')" class="muted">← Назад</button><h1 style="font-size:26px">🚖 Бишкек Такси</h1><p class="muted">Посадка + километраж · без комиссии</p><div class="card"><b>📍 Откуда</b><div class="row" style="margin-top:8px"><input id="taxiAInp" value="'+esc(taxiA?taxiA.address:'')+'" placeholder="Откуда — введите адрес" oninput="taxiA={lat:0,lng:0,address:this.value};taxiRoute=null" style="margin:0"><button class="btn" style="width:auto;margin:0;padding:12px 14px" onclick="gpsA()">GPS</button></div></div><div class="card"><b>🏁 Куда</b><input id="taxiBInp" value="'+esc(taxiB?taxiB.address:'')+'" placeholder="Куда — введите адрес" oninput="taxiB={lat:0,lng:0,address:this.value};taxiRoute=null"></div><div class="card"><b>Тариф</b><div class="grid2">'+tariffHtml+'</div></div><div class="card"><b>Маршрут</b><div class="muted" style="margin-top:6px">Введите адреса и нажмите «Посчитать».</div><button class="btn-ghost" onclick="calcRoute()">Посчитать маршрут</button>'+(taxiRoute?'<div class="flex-between" style="margin-top:10px"><div><div>'+taxiRoute.km+' км · ~'+taxiRoute.minutes+' мин</div><div class="small">Посадка '+TARIFFS[taxiTariff].base+' + '+taxiRoute.km+' × '+TARIFFS[taxiTariff].perKm+'</div></div><div class="price">'+price+' сом</div></div>':'')+'</div><div id="taxiErr" class="err"></div><button class="btn" onclick="submitTaxi()">'+(price?'Заказать за '+price+' сом':'Заказать')+'</button><p class="small" style="margin-top:10px">Если нет интернета — заказ сохранится и уйдёт сам.</p>';
+
+  var pointsHtml = isMaster 
+    ? '<label>Ваш адрес (Куда ехать мастеру) *</label><input id="formA" value="'+esc(pointA)+'" placeholder="Улица, дом, квартира" oninput="pointA=this.value">'
+    : '<label>Точка А (Откуда)</label><input id="formA" value="'+esc(pointA)+'" placeholder="Адрес" oninput="pointA=this.value">' +
+      '<label>Точка Б (Куда)</label><input id="formB" value="'+esc(pointB)+'" placeholder="Адрес" oninput="pointB=this.value">';
+
+  return '<div class="card2" style="border:1px solid #E8B84B"><b>Оформление — '+esc(SERVICES[formSvc])+'</b>' +
+    subsHtml +
+    pointsHtml +
+    '<div id="formErr" class="err"></div>' +
+    '<button class="btn" onclick="submitService()">Отправить заявку</button>' +
+    '<button class="btn-ghost" onclick="formSvc=null;render()">Отмена</button></div>';
 }
-function gpsA(){if(!navigator.geolocation){toast('Геолокация недоступна');return;}toast('Получаем GPS...');navigator.geolocation.getCurrentPosition(function(pos){taxiA={lat:pos.coords.latitude,lng:pos.coords.longitude,address:pos.coords.latitude.toFixed(5)+', '+pos.coords.longitude.toFixed(5)};render();fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+pos.coords.latitude+'&lon='+pos.coords.longitude+'&accept-language=ru').then(function(r){return r.json();}).then(function(j){taxiA.address=j.display_name||taxiA.address;render();}).catch(function(){});},function(){toast('Разрешите геолокацию');},{enableHighAccuracy:true,timeout:10000});}
-function calcRoute(){var a=document.getElementById('taxiAInp').value.trim(), b=document.getElementById('taxiBInp').value.trim();if(!a||!b){document.getElementById('taxiErr').textContent='Укажите А и Б';return;}taxiA={lat:(taxiA&&taxiA.lat)||42.8746,lng:(taxiA&&taxiA.lng)||74.5698,address:a};taxiB={lat:42.8746,lng:74.5698,address:b};taxiRoute={km:5,minutes:15};render();toast('Цена примерная — уточните у водителя');}
-function submitTaxi(){
-  var u=getUser(); if(!taxiA||!taxiB){document.getElementById('taxiErr').textContent='Укажите А и Б';return;}
-  if(!taxiRoute){document.getElementById('taxiErr').textContent='Нажмите «Посчитать маршрут»';return;}
-  if(activeTaxi){document.getElementById('taxiErr').textContent='У вас уже есть активный заказ';return;}
-  var price=Math.max(TARIFFS[taxiTariff].min,Math.round((TARIFFS[taxiTariff].base+taxiRoute.km*TARIFFS[taxiTariff].perKm)/10)*10);
-  var payload={client_phone:u.phone,service_id:'city_taxi',hunter:'HUNTER_01',status:'NEW',taxi_stage:'searching',address:(taxiA.address+' → '+taxiB.address),pickup_lat:taxiA.lat||null,pickup_lng:taxiA.lng||null,drop_lat:taxiB.lat||null,drop_lng:taxiB.lng||null,distance_km:taxiRoute.km,price_som:price,taxi_tariff:taxiTariff,variant_id:TARIFFS[taxiTariff].label};
-  activeTaxi={taxi_stage:'searching',price_som:price,variant_id:TARIFFS[taxiTariff].label,distance_km:taxiRoute.km,address:payload.address}; render();
-  sendOrderSmart(payload,function(j){activeTaxi=j[0];toast('Заказ отправлен ✅');render();},function(){toast('Сохранено — уйдёт при интернете ⏳');});
+
+function submitService(){
+  var u=getUser();
+  var isMaster = HUNTER_02.indexOf(formSvc) >= 0;
+  
+  if (SUBS[formSvc] && !formSub) {
+    document.getElementById('formErr').textContent='Пожалуйста, выберите тип/тоннаж';
+    return;
+  }
+  if (!pointA) {
+    document.getElementById('formErr').textContent='Пожалуйста, укажите адрес';
+    return;
+  }
+
+  var addr = isMaster ? pointA : ([pointA,pointB].filter(Boolean).join(' → ')||'Уточнить');
+  var hunterType = isMaster ? 'HUNTER_02' : 'HUNTER_01';
+  
+  var payload={client_phone:u.phone,service_id:formSvc,hunter:hunterType,status:'NEW',address:addr,variant_id:formSub};
+  formSvc=null; formSub=''; pointA=''; pointB=''; render();
+  sendOrderSmart(payload,function(){toast('Заявка отправлена ✅');},function(){toast('Сохранено в телефоне ⏳');});
 }
-function cancelTaxi(){if(!activeTaxi)return;if(activeTaxi.id)supa('orders?id=eq.'+activeTaxi.id,'PATCH',{taxi_stage:'cancelled',status:'CANCELLED'}).catch(function(){});activeTaxi=null;toast('Отменено');render();}
-function renderWorkers(u,app){
-  app.innerHTML='<div class="card"><div class="flex-between"><div><h1 style="margin:0">Разнорабочие</h1><p class="muted">Бесплатная доска</p></div><span class="badge">Бесплатно</span></div><button class="btn" onclick="showWorkerForm()">+ Подать объявление</button></div><div id="workerForm" class="hidden card"><b>Новое объявление</b><label>Имя *</label><input id="wName" value="'+esc(u.name||'')+'" placeholder="Ваше имя"><label>Город</label><input id="wCity" placeholder="Бишкек"><label>Навык *</label><input id="wSkill" placeholder="Грузчик / Разнорабочий"><div id="wErr" class="err"></div><button class="btn" onclick="submitWorker()">Опубликовать</button></div><div id="workerList" class="muted" style="margin-top:12px">Загрузка...</div>';
-  supa('orders?service_id=eq.workers&order=created_at.desc&limit=50').then(function(j){workers=j;var html=j.length?j.map(function(o){var parts=(o.address||'').split(' | ');return '<div class="card"><b>'+esc(parts[0]||'Без имени')+' • '+esc(o.variant_id||'')+'</b><div class="muted">'+esc(parts[1]||'')+'</div><div style="font-weight:700;margin-top:6px">'+esc(o.client_phone)+'</div><a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none">Позвонить</a></div>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';document.getElementById('workerList').innerHTML=html;}).catch(function(e){document.getElementById('workerList').innerHTML='<div class="err">Нет интернета для загрузки списка<br><span style="font-size:11px;color:#666">'+esc(e.message)+'</span></div>';});
+
+// ==== РАБОЧИЕ ====
+function renderWorkersPage() {
+  tab = 'workers';
+  document.getElementById('tabLabel').textContent = 'Рабочие';
+  var u = getUser();
+  var app = document.getElementById('app');
+  
+  app.innerHTML='<button class="btn-ghost" onclick="go(\'home\')" style="margin-bottom:12px">← На главную</button><div class="card"><div class="flex-between"><div><h1 style="margin:0">Разнорабочие</h1><p class="muted">Бесплатная доска</p></div><span class="badge">Бесплатно</span></div><button class="btn" onclick="showWorkerForm()">+ Подать объявление</button></div><div id="workerForm" class="hidden card"><b>Новое объявление</b><label>Имя *</label><input id="wName" value="'+esc(u.name||'')+'" placeholder="Ваше имя"><label>Город</label><input id="wCity" placeholder="Бишкек"><label>Навык *</label><input id="wSkill" placeholder="Грузчик / Разнорабочий"><div id="wErr" class="err"></div><button class="btn" onclick="submitWorker()">Опубликовать</button></div><div id="workerList" class="muted" style="margin-top:12px">Загрузка...</div>';
+  
+  supa('orders?service_id=eq.workers&order=created_at.desc&limit=50').then(function(j){
+    var cleanWorkers = j.filter(function(o) {
+      var addr = o.address || '';
+      if (addr.indexOf('Абдил') >= 0 || addr.indexOf('Ош базар') >= 0 || addr.indexOf('996704448998') >= 0) return false;
+      return true;
+    });
+
+    var html = cleanWorkers.length ? cleanWorkers.map(function(o){
+      var parts=(o.address||'').split(' | ');
+      return '<div class="card"><b>'+esc(parts[0]||'Без имени')+' • '+esc(o.variant_id||'')+'</b><div class="muted">'+esc(parts[1]||'')+'</div><div style="font-weight:700;margin-top:6px">'+esc(o.client_phone)+'</div><a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none">Позвонить</a></div>';
+    }).join('') : '<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';
+    
+    document.getElementById('workerList').innerHTML=html;
+  }).catch(function(e){
+    document.getElementById('workerList').innerHTML='<div class="err">Нет интернета для загрузки списка</div>';
+  });
 }
 function showWorkerForm(){document.getElementById('workerForm').classList.toggle('hidden');}
-function submitWorker(){var u=getUser();var n=document.getElementById('wName').value.trim(),c=document.getElementById('wCity').value.trim()||'Город не указан',s=document.getElementById('wSkill').value.trim();if(!n||!s){document.getElementById('wErr').textContent='Заполните имя и навык';return;}sendOrderSmart({service_id:'workers',variant_id:s,client_phone:u.phone,address:n+' | '+c,hunter:'BOARD',status:'NEW'},function(){toast('Опубликовано ✅');render();},function(){toast('Сохранено — уйдёт при интернете ⏳');render();});}
-function renderMarket(u,app){
-  if(marketView==='form'){app.innerHTML='<button onclick="marketView=\'list\';render()" class="muted">← Назад</button><h1>'+(marketActive?'Редактирование':'Новое объявление')+'</h1><div class="card"><b>Категория</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+CATS.map(function(c){return '<button class="chip" data-cat="'+c.id+'" onclick="pickCat(\''+c.id+'\')">'+c.label+'</button>';}).join('')+'</div><div id="catErr" class="err"></div><label>Заголовок</label><input id="mTitle" maxlength="50" placeholder="Например: Перевозка овощей" value="'+esc(marketActive?marketActive.title:'')+'"><label>Описание (минимум 50 символов)</label><textarea id="mDesc" rows="5" placeholder="Опишите груз...">'+esc(marketActive?marketActive.description:'')+'</textarea><label>Цена</label><input id="mPrice" inputmode="decimal" placeholder="15000" value="'+esc(marketActive?marketActive.price:'')+'"><label>Город</label><input id="mCity" placeholder="Бишкек" value="'+esc(marketActive?marketActive.city:'')+'"><div class="small" style="margin-top:8px">📞 '+esc(u.phone)+' · из профиля</div><div id="mErr" class="err"></div><button class="btn" onclick="saveMarket()">'+(marketActive?'Сохранить':'Опубликовать')+'</button></div>';return;}
-  if(marketView==='details'&&marketActive){var ad=marketActive;app.innerHTML='<button onclick="marketView=\'list\';render()" class="muted">← Назад</button><div class="card"><h1 style="margin:0">'+esc(ad.title)+'</h1><div class="price" style="font-size:16px;margin-top:8px">'+esc(ad.price||'Цена не указана')+'</div></div><div class="card"><b>Связаться</b><div class="grid2"><a href="https://wa.me/'+digits(ad.phone)+'" target="_blank" class="btn-green" style="text-align:center;text-decoration:none">WhatsApp</a><a href="tel:'+digits(ad.phone)+'" class="btn" style="text-align:center;text-decoration:none;margin:0">Позвонить</a></div></div><div class="card"><b>Описание</b><p style="white-space:pre-wrap;font-size:14px;line-height:1.5">'+esc(ad.description)+'</p></div>'+(ad.isOwn?'<div class="card"><button class="btn-ghost" onclick="marketView=\'form\';render()">Редактировать</button><button class="btn-red" onclick="delMarket(\''+ad.id+'\')">Удалить</button></div>':'');return;}
-  app.innerHTML='<div class="flex-between"><div><h1 style="margin:0">Маркет</h1><p class="muted">Транспорт и сделки</p></div><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="marketActive=null;marketView=\'form\';render()">+ Подать</button></div><div style="display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px"><button class="chip '+(marketFilter==='all'?'on':'')+'" onclick="marketFilter=\'all\';render()">Все</button>'+CATS.map(function(c){return '<button class="chip '+(marketFilter===c.id?'on':'')+'" onclick="marketFilter=\''+c.id+'\';render()">'+c.label+'</button>';}).join('')+'</div><div id="marketList" class="muted" style="margin-top:12px">Загрузка...</div>';
-  supa('orders?service_id=eq.market&order=created_at.desc&limit=50').then(function(j){marketAds=j.map(function(o){var parts=(o.address||'').split(' | ');return{id:o.id,title:parts[0]||'Без названия',city:parts[1]||'',description:parts[2]||'',price:parts[3]||'',category:o.variant_id,phone:o.client_phone,created_at:o.created_at,isOwn: normPhone(o.client_phone)===normPhone(u.phone)};});var f=marketFilter==='all'?marketAds:marketAds.filter(function(a){return a.category===marketFilter;});document.getElementById('marketList').innerHTML=f.length?f.map(function(ad){return '<button class="card" style="width:100%;text-align:left" onclick="openMarket(\''+ad.id+'\')"><div class="flex-between"><span class="pill">'+esc(ad.category||'')+'</span><span class="small">'+new Date(ad.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'</span></div><div style="font-weight:800;margin-top:10px">'+esc(ad.title)+'</div><div class="muted" style="margin-top:4px">'+esc(ad.description).slice(0,120)+'</div><div style="color:#E8B84B;font-weight:800;margin-top:8px">'+esc(ad.price)+'</div><div class="small">'+esc(ad.city)+'</div></button>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений</span></div>';}).catch(function(){document.getElementById('marketList').innerHTML='<div class="err">Нет интернета для загрузки</div>';});
+function submitWorker(){var u=getUser();var n=document.getElementById('wName').value.trim(),c=document.getElementById('wCity').value.trim()||'Город не указан',s=document.getElementById('wSkill').value.trim();if(!n||!s){document.getElementById('wErr').textContent='Заполните имя и навык';return;}sendOrderSmart({service_id:'workers',variant_id:s,client_phone:u.phone,address:n+' | '+c,hunter:'BOARD',status:'NEW'},function(){toast('Опубликовано ✅');renderWorkersPage();},function(){toast('Сохранено — уйдёт при интернете ⏳');renderWorkersPage();});}
+
+// ==== МЕЖГОРОД (ТАКСИ) ====
+function renderTaxi(u,app){
+  if(taxiView === 'form') {
+    var fromOpts = CITIES.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+    var toOpts = CITIES.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+    app.innerHTML = '<button class="btn-ghost" onclick="taxiView=\'list\';render()">← Назад</button>' +
+      '<h1>Опубликовать рейс</h1>' +
+      '<div class="card">' +
+      '<label>Откуда</label><select id="tFrom">'+fromOpts+'</select>' +
+      '<label>Куда</label><select id="tTo">'+toOpts+'</select>' +
+      '<label>Дата и время выезда</label><input id="tDate" type="datetime-local">' +
+      '<label>Свободных мест</label><input id="tPax" type="number" value="3" min="1">' +
+      '<label>Цена за место (сом)</label><input id="tPrice" type="number" placeholder="Например: 500">' +
+      '<div id="tErr" class="err"></div>' +
+      '<button class="btn" onclick="submitTaxi()">Опубликовать рейс</button>' +
+      '</div>';
+    return;
+  }
+
+  app.innerHTML = '<div class="flex-between"><h1>Межгород</h1><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="taxiView=\'form\';render()">+ Я еду (Водитель)</button></div>' +
+    '<p class="muted" style="margin-bottom:16px">Рейсы от водителей. Выберите попутную машину и позвоните.</p>' +
+    '<div id="taxiList" class="muted">Загрузка...</div>';
+
+  supa('orders?service_id=eq.intercity_taxi&order=created_at.desc&limit=50').then(function(j){
+    var html = j.length ? j.map(function(o){
+      var parts = (o.address||'').split(' | ');
+      var route = parts[0] || 'Неизвестно';
+      var price = parts[1] || 'Договорная';
+      var dt = o.variant_id || 'Время не указано';
+      var pax = o.hunter || '1'; 
+      return '<div class="card">' +
+        '<div class="flex-between"><b style="font-size:16px">'+esc(route)+'</b><span class="badge">'+esc(dt)+'</span></div>' +
+        '<div class="flex-between" style="margin-top:8px">' +
+          '<div class="muted">Свободных мест: <b style="color:#fff">'+esc(pax)+'</b></div>' +
+          '<div class="price" style="font-size:16px">'+esc(price)+'</div>' +
+        '</div>' +
+        '<div style="font-weight:700;margin-top:8px">'+esc(o.client_phone)+'</div>' +
+        '<a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Позвонить</a>' +
+        '</div>';
+    }).join('') : '<div class="card" style="text-align:center"><span class="muted">Пока нет рейсов. Станьте первым водителем!</span></div>';
+    document.getElementById('taxiList').innerHTML = html;
+  }).catch(function(){
+    document.getElementById('taxiList').innerHTML='<div class="err">Нет интернета для загрузки</div>';
+  });
 }
-var pickedCat='';
-function pickCat(id){pickedCat=id;document.querySelectorAll('[data-cat]').forEach(function(b){b.classList.toggle('on',b.dataset.cat===id);});}
-function openMarket(id){marketActive=marketAds.filter(function(a){return a.id===id;})[0];marketView='details';render();}
-function saveMarket(){var u=getUser();var cat=pickedCat||(marketActive&&marketActive.category)||'';var t=document.getElementById('mTitle').value.trim(),d=document.getElementById('mDesc').value.trim(),p=document.getElementById('mPrice').value.trim(),c=document.getElementById('mCity').value.trim();if(!cat){document.getElementById('mErr').textContent='Выберите категорию';return;}if(!t){document.getElementById('mErr').textContent='Добавьте заголовок';return;}if(d.length<50){document.getElementById('mErr').textContent='Нужно ещё '+(50-d.length)+' симв.';return;}if(!c){document.getElementById('mErr').textContent='Укажите город';return;}var addr=t+' | '+c+' | '+d+' | '+(p?p+' сом':'Не указана');var payload={service_id:'market',variant_id:cat,client_phone:u.phone,address:addr,hunter:'BOARD',status:'NEW'};if(marketActive&&marketActive.id){supa('orders?id=eq.'+marketActive.id,'PATCH',payload).then(function(){marketView='list';marketActive=null;toast('Сохранено ✅');render();}).catch(function(e){document.getElementById('mErr').textContent='Ошибка: '+e.message;});}else{sendOrderSmart(payload,function(){marketView='list';toast('Опубликовано ✅');render();},function(){marketView='list';toast('Сохранено — уйдёт при интернете ⏳');render();});}}
-function delMarket(id){if(!confirm('Удалить безвозвратно?'))return;supa('orders?id=eq.'+id,'DELETE').then(function(){marketView='list';toast('Удалено');render();});}
+
+function submitTaxi(){
+  var u = getUser();
+  var from = document.getElementById('tFrom').value;
+  var to = document.getElementById('tTo').value;
+  var date = document.getElementById('tDate').value;
+  var pax = document.getElementById('tPax').value;
+  var price = document.getElementById('tPrice').value.trim();
+
+  if(from === to) { document.getElementById('tErr').textContent = 'Выберите разные города'; return; }
+  if(!date) { document.getElementById('tErr').textContent = 'Укажите дату и время'; return; }
+
+  var priceStr = price ? price + ' сом' : 'Договорная';
+
+  var payload = {
+    client_phone: u.phone,
+    service_id: 'intercity_taxi',
+    address: from + ' → ' + to + ' | ' + priceStr,
+    variant_id: new Date(date).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}),
+    hunter: String(pax),
+    status: 'NEW'
+  };
+
+  sendOrderSmart(payload, function(){
+    toast('Рейс опубликован ✅');
+    taxiView = 'list';
+    render();
+  }, function(){
+    toast('Сохранено в очереди ⏳');
+    taxiView = 'list';
+    render();
+  });
+}
+
+// ==== ДОСКА ОБЪЯВЛЕНИЙ ====
+var AD_CATS = [{id:'buy',label:'Куплю'},{id:'sell',label:'Продам'},{id:'rent',label:'Аренда'},{id:'job',label:'Работа'}];
+function renderAds(u,app){
+  if(adsView === 'form') {
+    app.innerHTML = '<button class="btn-ghost" onclick="adsView=\'list\';render()">← Назад</button>' +
+      '<h1>Новое объявление</h1>' +
+      '<div class="card">' +
+      '<label>Категория</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
+        AD_CATS.map(function(c){return '<button class="chip '+(pickedAdCat===c.id?'on':'')+'" onclick="pickedAdCat=\''+c.id+'\';render()">'+c.label+'</button>';}).join('')+
+      '</div>' +
+      '<label>Заголовок</label><input id="aTitle" placeholder="Например: Продам телефон">' +
+      '<label>Описание</label><textarea id="aDesc" rows="4" placeholder="Подробности..."></textarea>' +
+      '<label>Цена (сом)</label><input id="aPrice" type="number" placeholder="1000">' +
+      '<div id="aErr" class="err"></div>' +
+      '<button class="btn" onclick="submitAd()">Опубликовать</button>' +
+      '</div>';
+    return;
+  }
+
+  app.innerHTML = '<div class="flex-between"><h1>Доска</h1><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="adsView=\'form\';pickedAdCat=null;render()">+ Подать</button></div>' +
+    '<p class="muted" style="margin-bottom:16px">Купля-продажа и услуги. Публиковать может любой.</p>' +
+    '<div id="adsList" class="muted">Загрузка...</div>';
+
+  supa('orders?service_id=eq.ads_board&order=created_at.desc&limit=50').then(function(j){
+    var html = j.length ? j.map(function(o){
+      var parts = (o.address||'').split(' | ');
+      var title = parts[0] || 'Без названия';
+      var desc = parts[1] || '';
+      var price = parts[2] || 'Договорная';
+      var cat = o.variant_id || '';
+      return '<div class="card">' +
+        '<div class="flex-between"><b style="font-size:16px">'+esc(title)+'</b><span class="price" style="font-size:16px">'+esc(price)+'</span></div>' +
+        '<div class="muted" style="margin-top:8px">'+esc(desc)+'</div>' +
+        '<div class="small" style="margin-top:8px;color:#9B9B9B">Категория: '+esc(cat)+'</div>' +
+        '<div style="font-weight:700;margin-top:6px">'+esc(o.client_phone)+'</div>' +
+        '<a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Позвонить</a>' +
+        '</div>';
+    }).join('') : '<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';
+    document.getElementById('adsList').innerHTML = html;
+  }).catch(function(){
+    document.getElementById('adsList').innerHTML='<div class="err">Нет интернета для загрузки</div>';
+  });
+}
+function submitAd(){
+  var u = getUser();
+  var title = document.getElementById('aTitle').value.trim();
+  var desc = document.getElementById('aDesc').value.trim();
+  var price = document.getElementById('aPrice').value.trim() || 'Договорная';
+  
+  if(!pickedAdCat) { document.getElementById('aErr').textContent = 'Выберите категорию'; return; }
+  if(!title) { document.getElementById('aErr').textContent = 'Введите заголовок'; return; }
+
+  var payload = {
+    client_phone: u.phone,
+    service_id: 'ads_board',
+    variant_id: pickedAdCat,
+    address: title + ' | ' + desc + ' | ' + price,
+    status: 'NEW'
+  };
+
+  sendOrderSmart(payload, function(){
+    toast('Объявление опубликовано ✅');
+    adsView = 'list';
+    render();
+  }, function(){
+    toast('Сохранено в очереди ⏳');
+    adsView = 'list';
+    render();
+  });
+}
+
+// ==== МАРКЕТ (АВТОЗАПЧАСТИ) ====
+function renderMarket(u,app){
+  var subTabs='<div class="sub-tabs"><button class="sub-tab '+(marketSubTab==='auto'?'on':'')+'" onclick="marketSubTab=\'auto\';mkOrigin=null;mkBrand=null;render()">🚗 Автозапчасти</button><button class="sub-tab '+(marketSubTab==='ads'?'on':'')+'" onclick="marketSubTab=\'ads\';render()">🔎 Ищу запчасть</button></div>';
+  if(marketSubTab==='auto') renderAutoCatalog(u,app,subTabs);
+  else renderMarketAds(u,app,subTabs);
+}
+
+function renderAutoCatalog(u,app,subTabs){
+  if(!mkOrigin){
+    var origins = MK_ORIGINS.map(function(o){
+      return '<div class="mk-cat" onclick="mkOrigin=\''+o.id+'\';mkBrand=null;render()"><span class="mk-cat__emoji">'+o.label.split(' ')[0]+'</span><span>'+o.label.split(' ').slice(1).join(' ')+'</span></div>';
+    }).join('');
+    app.innerHTML = subTabs + '<div class="muted" style="margin-top:14px"><b style="color:#F5F3EF">Выберите категорию</b></div><div class="mk-cats">'+origins+'</div>';
+    return;
+  }
+
+  var originObj = MK_ORIGINS.filter(function(x){return x.id===mkOrigin;})[0];
+  if(!mkBrand && originObj.brands.length > 0){
+    var brands = originObj.brands.map(function(b){
+      return '<button class="chip" onclick="mkBrand=\''+b+'\';render()">'+b+'</button>';
+    }).join('');
+    app.innerHTML = subTabs + '<button class="btn-ghost" onclick="mkOrigin=null;render()">← Назад</button><div class="muted" style="margin-top:14px"><b style="color:#F5F3EF">'+originObj.label+'</b> · Выберите марку</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+brands+'</div>';
+    return;
+  }
+
+  var filtered = MK_SELLERS.filter(function(s){
+    if(s.origin !== mkOrigin) return false;
+    if(mkBrand && s.brands.indexOf(mkBrand) < 0) return false;
+    if(mkSearch && !(s.name.toLowerCase().indexOf(mkSearch)>=0 || s.items.join(' ').toLowerCase().indexOf(mkSearch)>=0)) return false;
+    return true;
+  });
+
+searchHtml = '<div class="mk-search"><span style="color:#9B9B9B">🔍</span><input placeholder="Поиск продавца или детали..." value="'+esc(mkSearch)+'" oninput="mkSearch=this.value.toLowerCase().trim();render()" autocomplete="off"></div>';
+  var crumbs = '<div class="muted" style="margin-bottom:10px;font-size:13px;margin-top:10px">'+
+    '<a href="#" onclick="mkOrigin=null;mkBrand=null;mkSearch=\'\';render();return false" style="color:#E8B84B;text-decoration:none">← '+originObj.label+'</a>'+
+    (mkBrand ? ' · <b>'+mkBrand+'</b> <button class="pill" style="margin-left:8px;paddin<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0A0A0A">
+<title>KYRAAN — Клиент</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0A0A0A;color:#F5F3EF;font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}input,textarea,select{font:inherit;color:#fff;width:100%;background:#2A2A2A;border:1px solid #333;border-radius:12px;padding:14px;margin-top:8px;outline:none}
+input:focus,textarea:focus{outline:2px solid rgba(232,184,75,.6)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 110px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{display:flex;gap:12px;align-items:center}.logo-b{width:40px;height:40px;background:#E8B84B;color:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.logo-t{font-weight:900;font-size:18px;line-height:1}.logo-s{font-size:11px;letter-spacing:.18em;color:#9B9B9B;text-transform:uppercase;margin-top:4px}
+.pill{background:#1E1E1E;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:600;border:1px solid #333}
+.card{background:#1E1E1E;border-radius:16px;padding:16px;margin-top:12px;border:1px solid #2A2A2A}.card2{background:#2A2A2A;border-radius:12px;padding:14px;margin-top:10px}
+h1{font-size:24px;margin:4px 0}.muted{color:#9B9B9B;font-size:13px;line-height:1.4}.small{font-size:12px;color:#9B9B9B}
+.btn{width:100%;background:#E8B84B;color:#000;border-radius:12px;padding:15px;font-weight:800;font-size:15px;margin-top:12px;border:0}
+.btn-ghost{width:100%;background:#2A2A2A;color:#9B9B9B;border-radius:12px;padding:12px;font-weight:600;margin-top:8px;border:1px solid #333}
+.btn-green{width:100%;background:#2BD46B;color:#000;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
+.btn-wa{width:100%;background:#25D366;color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
+.btn-blue{width:100%;background:#4A9EFF;color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
+.btn-red{width:100%;background:transparent;border:2px solid #FF6B6B;color:#FF6B6B;border-radius:12px;padding:12px;font-weight:800;margin-top:10px}
+.row{display:flex;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.chip{border-radius:999px;padding:9px 14px;background:#1E1E1E;color:#9B9B9B;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid #333;margin: 4px;}
+.chip.on{background:#E8B84B;color:#000;border-color:#E8B84B}
+.svc{display:flex;gap:12px;align-items:center;width:100%;text-align:left}.svc-ic{width:48px;height:48px;min-width:48px;background:#2A2A2A;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#0A0A0A;padding:8px 12px 12px;z-index:100}.nav-in{max-width:560px;margin:0 auto;background:#1E1E1E;border-radius:16px;padding:8px;display:flex;border:1px solid #2A2A2A}
+.nav button{flex:1;padding:8px 2px;font-size:10px;font-weight:700;color:#9B9B9B;border-radius:12px}.nav button.on{background:#2A2A2A;color:#fff}
+.toast{background:#1E1E1E;border-radius:16px;padding:14px;margin:12px 0;font-size:13px;display:flex;gap:8px;border:1px solid #2BD46B;color:#2BD46B;position:fixed;bottom:80px;left:16px;right:16px;z-index:1000}
+.badge{display:inline-block;background:#15281D;color:#2BD46B;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;border:1px solid #2BD46B}
+.badge-warn{background:#2A2415;color:#E8B84B;border:1px solid #E8B84B}
+.price{color:#E8B84B;font-weight:900;font-size:22px}
+.hidden{display:none!important}
+label{font-size:12px;color:#9B9B9B;display:block;margin-top:12px}
+.err{color:#FF6B6B;font-size:13px;margin-top:8px;line-height:1.4}
+.flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.netbar{position:fixed;top:0;left:0;right:0;z-index:999;background:#FF6B6B;color:#000;text-align:center;font-size:12px;font-weight:800;padding:6px;display:none}
+.netbar.show{display:block}
+
+/* === MARKET TABS === */
+.sub-tabs{display:flex;gap:8px;margin:12px 0 4px}
+.sub-tab{flex:1;padding:12px;border-radius:12px;background:#1E1E1E;color:#9B9B9B;font-weight:700;font-size:14px;text-align:center;border:1px solid #333}
+.sub-tab.on{background:#E8B84B;color:#000;border-color:#E8B84B}
+
+/* === AUTO PARTS === */
+.mk-search{display:flex;align-items:center;background:#1E1E1E;border-radius:12px;padding:10px 14px;gap:10px;margin-top:10px;border:1px solid #333}
+.mk-search input{background:transparent;border:0;margin:0;padding:0;flex:1}
+.mk-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mk-cat{aspect-ratio:1.5;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:14px;cursor:pointer;position:relative;overflow:hidden;color:#fff;background:#2A2A2A;border:1px solid #333}
+.mk-cat span{position:relative;z-index:1}
+.mk-cat__emoji{position:absolute;top:10px;right:12px;font-size:24px;z-index:1;opacity:.9}
+
+.mk-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.mk-card{background:#1E1E1E;border-radius:14px;padding:16px;display:flex;flex-direction:column;border:1px solid #333}
+.mk-card__header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.mk-card__title{font-weight:800;font-size:16px;line-height:1.2}
+.mk-card__price{font-weight:900;font-size:18px;color:#E8B84B;text-align:right}
+.mk-card__loc{font-size:13px;color:#9B9B9B;margin-top:4px;line-height:1.4}
+.mk-card__loc b{color:#F5F3EF}
+.mk-card__brands{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mk-brand{font-size:11px;background:#2A2A2A;padding:4px 8px;border-radius:6px;color:#9B9B9B;border:1px solid #333}
+.mk-card__actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mk-card__actions a{padding:12px;margin:0;font-size:14px}
+.mk-card__actions button{padding:12px;margin:0;font-size:14px}
+.mk-empty{text-align:center;padding:40px 20px;color:#9B9B9B;font-size:14px;grid-column:1/-1}
+
+/* === MODAL === */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; }
+.modal-content { background: #1A1A1A; width: 100%; max-width: 560px; border-radius: 24px 24px 0 0; padding: 24px; border: 1px solid #333; border-bottom: 0; max-height: 90vh; overflow-y: auto; }
+.modal-close { position: absolute; top: 16px; right: 16px; font-size: 24px; color: #9B9B9B; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="netbar" id="netbar">⚠️ НЕТ ИНТЕРНЕТА — заявки сохраняются в телефоне и уйдут сами</div>
+<div class="wrap">
+<header>
+  <div class="logo"><div class="logo-b">K</div><div><div class="logo-t">KYRAAN</div><div class="logo-s" id="tabLabel">Главная</div></div></div>
+  <div style="display:flex;gap:8px"><button class="pill" id="phonePill" onclick="logout()">📞 Выйти</button></div>
+</header>
+<div id="app"></div>
+</div>
+
+<!-- НИЖНЕЕ МЕНЮ -->
+<nav class="nav"><div class="nav-in">
+  <button data-tab="home" onclick="go('home')">🏠<br>Главная</button>
+  <button data-tab="market" onclick="go('market')">🛍️<br>Маркет</button>
+  <button data-tab="taxi" onclick="go('taxi')">🚕<br>Межгород</button>
+  <button data-tab="ads" onclick="go('ads')">📢<br>Доска</button>
+  <button data-tab="orders" onclick="go('orders')">📦<br>Заказы</button>
+</div></nav>
+
+<!-- МОДАЛЬНОЕ ОКНО ДОСТАВКИ -->
+<div id="deliveryModal" class="modal-overlay hidden" onclick="if(event.target===this) closeDelivery()">
+  <div class="modal-content" style="position:relative">
+    <div class="modal-close" onclick="closeDelivery()">×</div>
+    <div id="deliveryBody"></div>
+  </div>
+</div>
+
+<script>
+var SUPA_URL='https://eevkhnenjrskpupvtkgi.supabase.co';
+var SUPA_KEY='sb_publishable_6tNocMb7Mv9HqcjVaKxDDQ_PfK1DkXe';
+var KEY='kyraan_user_v1', QKEY='kyraan_queue_v1';
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function digits(v){return String(v||'').replace(/\D/g,'');}
+function normPhone(v){if(!v)return'';if(v.indexOf('+996')===0)return '+996'+digits(v.slice(4)).slice(0,9);var d=digits(v);if(!d)return'';if(d.indexOf('996')===0)d=d.slice(3);else if(d[0]==='0')d=d.slice(1);return '+996'+d.slice(0,9);}
+function validPhone(v){return /^\+996\d{9}$/.test(v);}
+function getUser(){try{var r=localStorage.getItem(KEY);if(!r)return null;var p=JSON.parse(r);return validPhone(p.phone)?p:null;}catch(e){return null;}}
+function toast(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.className='toast';t.innerHTML='✅ '+esc(m);setTimeout(function(){t.className='hidden';},5000);}
+function logout(){localStorage.removeItem(KEY);render();}
+function getQueue(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]');}catch(e){return [];}}
+function setQueue(q){localStorage.setItem(QKEY,JSON.stringify(q));}
+function updateNetBar(){var bar=document.getElementById('netbar');var q=getQueue();if(!navigator.onLine||q.length>0){bar.classList.add('show');bar.textContent=q.length?('⏳ В очереди: '+q.length+' заявок — уйдут сами'):'⚠️ НЕТ ИНТЕРНЕТА';}else{bar.classList.remove('show');}}
+window.addEventListener('online',function(){updateNetBar();flushQueue();});
+window.addEventListener('offline',updateNetBar);
+function supa(path,method,body){
+  var ctrl=new AbortController(); var timer=setTimeout(function(){ctrl.abort();},8000);
+  return fetch(SUPA_URL+'/rest/v1/'+path,{method:method||'GET',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:body?JSON.stringify(body):undefined,signal:ctrl.signal}).then(function(r){clearTimeout(timer);return r.json().then(function(j){if(!r.ok)throw new Error('Supabase '+r.status+': '+((j&&j.message)||JSON.stringify(j).slice(0,120)));return j;});}).catch(function(e){clearTimeout(timer);if(e.name==='AbortError')throw new Error('Таймаут 8 сек');throw new Error(e.message||'Failed to fetch');});
+}
+function sendOrderSmart(payload, onOk, onQueued){
+  return supa('orders','POST',[payload]).then(function(j){if(onOk)onOk(j);return j;}).catch(function(e){
+    var isNetwork = e.message.indexOf('Failed to fetch')>=0 || e.message.indexOf('fetch failed')>=0 || e.message.indexOf('Таймаут')>=0 || e.message.indexOf('network')>=0;
+    if(isNetwork){
+      var q=getQueue(); q.push({payload:payload,created_at:new Date().toISOString(),error:e.message}); setQueue(q); updateNetBar();
+      if(onQueued)onQueued(e); else toast('Нет интернета — заявка сохранена ⏳');
+    } else {
+      alert('Сервер не принял заявку:\n\n' + e.message);
+      if(onQueued)onQueued(e);
+    }
+    return null;
+  });
+}
+function flushQueue(){
+  var q=getQueue(); if(!q.length)return; if(!navigator.onLine)return;
+  var item=q[0];
+  supa('orders','POST',[item.payload]).then(function(){q.shift();setQueue(q);updateNetBar();toast('Очередь: заявка отправлена ✅');if(q.length)flushQueue();else render();}).catch(function(){updateNetBar();});
+}
+setInterval(flushQueue,15000);
+setInterval(updateNetBar,5000);
+
+// ==== ИКОНКИ И УСЛУГИ ====
+var SERVICES={evacuator:'Эвакуатор',manipulator:'Манипулятор',cargo:'Грузоперевозки',plumber:'Сантехник',electrician:'Электрик',cleaning:'Клининг',welder:'Сварщик',fridge:'Ремонт холодильника',washer:'Ремонт стиральной',tv:'Телемастер',hour:'Мастер на час'};
+var SERVICE_ICONS = {
+  evacuator:'🛻', manipulator:'🏗️', cargo:'🚚',
+  plumber:'🚰', electrician:'⚡', cleaning:'✨', welder:'🔥',
+  fridge:'❄️', washer:'🧺', tv:'📺', hour:'🧰'
+};
+var HUNTER_02 = ['plumber','electrician','cleaning','welder','fridge','washer','tv','hour'];
+
+var SUBS={evacuator:['Sprinter','Sprinter+прицеп','Atego','Atego+прицеп'],manipulator:['3т','5т','8т','10т'],cargo:['Porter','Sprinter 1-скат','1-скатная будка','1-скатный бортовой','Sprinter 2-скат','2-скатная будка','2-скатный бортовой','Гигант бортовой','Гигант будка']};
+var CATS=[{id:'intl',label:'Международная'},{id:'domestic',label:'Внутренняя'},{id:'agro',label:'Агропродукция'},{id:'buy',label:'Куплю'},{id:'sell',label:'Продам'}];
+
+// ==== ДАННЫЕ МАРКЕТА ====
+var MK_ORIGINS = [
+  { id:'japan',  label:'🇯🇵 Японские', brands:['Toyota','Lexus','Honda','Acura','Nissan','Infiniti','Mazda','Subaru','Mitsubishi','Suzuki','Isuzu','Daihatsu'] },
+  { id:'china',  label:'🇨🇳 Китайские', brands:['Changan','Chery','Haval','Geely','BYD','Exeed','Jetour','Omoda','Jaecoo','Tank','Great Wall','FAW','Dongfeng','JAC','Lifan','Voyah','Li Auto'] },
+  { id:'europe', label:'🇪🇺 Европейские', brands:['BMW','Audi','Mercedes','Volkswagen','Skoda','Renault','Peugeot','Citroen','Opel','Land Rover','Jaguar','Volvo','Porsche','Mini','Fiat','Seat','Alfa Romeo'] },
+  { id:'usa',    label:'🇺🇸 Американские', brands:['Chevrolet','Ford','Jeep','Dodge','Chrysler','Cadillac','Lincoln','Tesla','RAM'] },
+  { id:'russia', label:'🇷🇺 Российские / СНГ', brands:['Lada (ВАЗ)','Нива','КАМАЗ','ГАЗ','УАЗ','Москвич','Daewoo (Uz)','Ravon'] },
+  { id:'truck',  label:'🚛 Грузовые', brands:['Howo','Shacman','Sitrak','FAW','Foton','JAC','Dongfeng','Volvo','Scania','MAN','Mercedes Actros','DAF','Isuzu','Hino','Sany','Renault Trucks','Iveco','КАМАЗ'] },
+  { id:'special',label:'🚜 Спецтехника', brands:['Komatsu','JCB','Caterpillar','XCMG','Hitachi','Kobelco','Doosan','Hyundai','Zoomlion','Liugong','Sany'] },
+  { id:'razbor', label:'🔧 Разбор (Геология)', brands:['Toyota','Lexus','Honda','Acura','Nissan','Infiniti','Mazda','Subaru','Mitsubishi','Suzuki','Isuzu','Daihatsu','Changan','Chery','Haval','Geely','BYD','Exeed','Jetour','Omoda','Tank','Great Wall','FAW','Dongfeng','JAC','Lifan','Voyah','Li Auto','BMW','Audi','Mercedes','Volkswagen','Skoda','Renault','Peugeot','Citroen','Opel','Land Rover','Jaguar','Volvo','Porsche','Mini','Fiat','Seat','Alfa Romeo','Chevrolet','Ford','Jeep','Dodge','Chrysler','Cadillac','Tesla','Lada (ВАЗ)','Нива','ГАЗ','УАЗ'] },
+  { id:'consum', label:'🛢️ Расходники (Универсальные)', brands:[] }
+];
+
+var MK_SELLERS = [
+  { id:1, name:'Кудайберген', sector:'Б', row:4, container:46, district:'Аламедин', phone:'+996555123456', origin:'japan', brands:['Toyota','Lexus','Nissan'], items:['Генераторы', 'Стартеры', 'Фары'], priceHint:'от 1000 сом' },
+  { id:2, name:'Азамат', sector:'А', row:2, container:12, district:'Асанбай', phone:'+996777987654', origin:'europe', brands:['BMW','Audi','Mercedes'], items:['Двигатели', 'Подвеска', 'Кузовные детали'], priceHint:'от 2500 сом' },
+  { id:3, name:'Нурлан', sector:'Г', row:1, container:5, district:'Тунгуч', phone:'+996700111222', origin:'china', brands:['Changan','Haval','Chery'], items:['Расходники', 'Оптика', 'Бамперы'], priceHint:'от 800 сом' },
+  { id:4, name:'Бакыт', sector:'В', row:5, container:88, district:'Лебединовка', phone:'+996500333444', origin:'russia', brands:['Lada (ВАЗ)','Нива','КАМАЗ'], items:['Запчасти на ВАЗ', 'Грузовые запчасти'], priceHint:'от 300 сом' },
+  { id:5, name:'Эрлан', sector:'Д', row:3, container:15, district:'10 мкр', phone:'+996555999888', origin:'consum', brands:[], items:['Масла', 'Фильтры', 'Свечи', 'Химия'], priceHint:'от 150 сом' },
+  { id:6, name:'Талант', sector:'Е', row:1, container:10, district:'Ак-Орго', phone:'+996700555444', origin:'truck', brands:['Howo','Shacman','Volvo','Sitrak','DAF'], items:['Запчасти на тягачи', 'Рессоры', 'Тормозные колодки'], priceHint:'от 1500 сом' },
+  { id:7, name:'Мурат', sector:'Ж', row:2, container:33, district:'Кант', phone:'+996555777666', origin:'special', brands:['Komatsu','JCB','Caterpillar'], items:['Гидравлика', 'Фильтры', 'Ремни'], priceHint:'от 3000 сом' },
+  { id:8, name:'Айбек (Разбор)', sector:'З', row:6, container:7, district:'Аламедин', phone:'+996777111333', origin:'razbor', brands:['Toyota','Honda','BMW','Subaru','Nissan','Mitsubishi'], items:['Контрактные двигатели', 'АКПП', 'Кузов'], priceHint:'от 5000 сом' },
+  { id:9, name:'Акыл', sector:'В', row:3, container:42, district:'Тунгуч', phone:'+996500999111', origin:'japan', brands:['Toyota','Honda'], items:['Кузовные детали', 'Оптика'], priceHint:'от 1200 сом' },
+  { id:10, name:'Сергей', sector:'А', row:1, container:3, district:'Лебединовка', phone:'+996555222111', origin:'usa', brands:['Chevrolet','Ford','Jeep'], items:['Двигатели', 'Мосты', 'Раздатки'], priceHint:'от 4000 сом' }
+];
+
+var CITIES = [
+  'Бишкек', 'Ош', 'Джалал-Абад', 'Баткен', 'Талас', 'Нарын', 'Каракол', 
+  'Чолпон-Ата', 'Балыкчы', 'Боконбаево', 'Ат-Башы', 'Ак-Талаа', 'Жумгал', 
+  'Кочкор', 'Токмок', 'Кант', 'Кара-Балта', 'Узген', 'Кара-Куль', 'Таш-Кумыр', 
+  'Кызыл-Кия', 'Сулюкта', 'Исфана', 'Кербен', 'Тюп', 'Жети-Огуз', 'Чаек', 'Каджи-Сай'
+];
+
+// ==== СОСТОЯНИЕ ====
+var tab='home';
+var formSvc=null, formSub='', pointA='', pointB='';
+var marketSubTab='auto', mkOrigin=null, mkBrand=null, mkSearch='';
+var currentDeliverySeller=null, currentDeliveryDistrict='';
+var adsView='list', adsActive=null, adsFilter='all';
+var taxiView='list';
+var pickedAdCat = null;
+var marketAdsView = 'list';
+
+function go(t){
+  tab=t;
+  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});
+  document.getElementById('tabLabel').textContent={home:'Главная',market:'Маркет',taxi:'Межгород',ads:'Доска',orders:'Мои заказы'}[t]||'Главная';
+  render();
+}
+
+function render(){
+  updateNetBar();
+  var u=getUser(); var app=document.getElementById('app');
+  document.getElementById('phonePill').textContent=u?(u.phone+' · Выйти'):'Войти';
+  
+  if(!u){
+    app.innerHTML='<div style="text-align:center;margin-top:28px"><div class="logo-b" style="width:64px;height:64px;font-size:26px;margin:0 auto">K</div><h1 style="font-size:26px;margin-top:18px">Добро пожаловать</h1><p class="muted">Зарегистрируйтесь по номеру телефона</p></div><div class="card"><label>Телефон * · +996</label><input id="regPhone" value="+996" inputmode="tel" placeholder="+996 704 644 876"><div class="small" style="margin-top:6px">+996 и 9 цифр</div><label>Ваше имя (по желанию)</label><input id="regName" placeholder="Например, Азамат"><div id="regErr" class="err"></div><button class="btn" onclick="doReg()">Зарегистрироваться</button></div>';
+    return;
+  }
+  
+  if(tab==='home') renderHome(u,app);
+  else if(tab==='market') renderMarket(u,app);
+  else if(tab==='taxi') renderTaxi(u,app);
+  else if(tab==='ads') renderAds(u,app);
+  else if(tab==='orders') renderOrders(u,app);
+}
+
+function doReg(){
+  var ph=normPhone(document.getElementById('regPhone').value);
+  if(!validPhone(ph)){document.getElementById('regErr').textContent='Введите +996 и 9 цифр';return;}
+  var name=(document.getElementById('regName').value||'').trim()||ph;
+  localStorage.setItem(KEY,JSON.stringify({phone:ph,name:name}));
+  sendOrderSmart({client_phone:ph,service_id:'registration',hunter:'CLIENT',status:'REGISTERED',address:name},null,null);
+  toast('Добро пожаловать!');render();
+}
+
+// ==== ГЛАВНАЯ ====
+function renderHome(u,app){
+  var marketBtn='<button class="card" style="width:100%;text-align:left;border:1px solid #E8B84B" onclick="go(\'market\')"><div class="flex-between"><div><b style="font-size:16px">🛍️ Маркет</b><div class="muted" style="margin-top:4px">Автозапчасти · Кудайберген</div></div><span class="badge-warn badge">Новое</span></div></button>';
+  var workersBtn='<button class="card" style="width:100%;text-align:left" onclick="renderWorkersPage()"><div class="flex-between"><div><b style="font-size:16px">👷 Рабочие</b><div class="muted" style="margin-top:4px">Разнорабочие и грузчики</div></div>›</div></button>';
+  
+  var h1='<h1>Что нужно?</h1><p class="muted">Зашёл, выбрал — и всё.</p>';
+  
+  var h01='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">СПЕЦТЕХНИКА</b></div>';
+  var h01list=['evacuator','manipulator','cargo'].map(function(id){return '<div class="card"><button class="svc" onclick="openForm(\''+id+'\',\''+SERVICES[id]+'\')"><span class="svc-ic">'+(SERVICE_ICONS[id]||'🛠️')+'</span><span style="flex:1"><b>'+SERVICES[id]+'</b></span>›</button>'+(formSvc===id?formHtml():'')+'</div>';}).join('');
+  
+  var h02='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">МАСТЕРА</b></div>';
+  var h02list=HUNTER_02.map(function(id){return '<div class="card"><button class="svc" onclick="openForm(\''+id+'\',\''+SERVICES[id]+'\')"><span class="svc-ic">'+(SERVICE_ICONS[id]||'🛠️')+'</span><span style="flex:1"><b>'+SERVICES[id]+'</b></span>›</button>'+(formSvc===id?formHtml():'')+'</div>';}).join('');
+  
+  app.innerHTML=h1+marketBtn+workersBtn+h01+h01list+h02+h02list;
+}
+
+function openForm(id,sub){
+  formSvc=id;
+  formSub=(SUBS[id] && SUBS[id].length>0) ? SUBS[id][0] : ''; 
+  pointA='';
+  pointB='';
+  render();
+}
+
+function formHtml(){
+  var isMaster = HUNTER_02.indexOf(formSvc) >= 0;
+  
+  var subsHtml = '';
+  if (SUBS[formSvc]) {
+    subsHtml = '<div style="margin-top:12px"><label style="margin-top:0">Выберите тип/тоннаж *</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' + 
+      SUBS[formSvc].map(function(s){
+        return '<button class="chip '+(formSub===s?'on':'')+'" onclick="formSub=\''+s+'\';render()">'+s+'</button>';
+      }).join('') + '</div></div>';
+  }
+
+  var pointsHtml = isMaster 
+    ? '<label>Ваш адрес (Куда ехать мастеру) *</label><input id="formA" value="'+esc(pointA)+'" placeholder="Улица, дом, квартира" oninput="pointA=this.value">'
+    : '<label>Точка А (Откуда)</label><input id="formA" value="'+esc(pointA)+'" placeholder="Адрес" oninput="pointA=this.value">' +
+      '<label>Точка Б (Куда)</label><input id="formB" value="'+esc(pointB)+'" placeholder="Адрес" oninput="pointB=this.value">';
+
+  return '<div class="card2" style="border:1px solid #E8B84B"><b>Оформление — '+esc(SERVICES[formSvc])+'</b>' +
+    subsHtml +
+    pointsHtml +
+    '<div id="formErr" class="err"></div>' +
+    '<button class="btn" onclick="submitService()">Отправить заявку</button>' +
+    '<button class="btn-ghost" onclick="formSvc=null;render()">Отмена</button></div>';
+}
+
+function submitService(){
+  var u=getUser();
+  var isMaster = HUNTER_02.indexOf(formSvc) >= 0;
+  
+  if (SUBS[formSvc] && !formSub) {
+    document.getElementById('formErr').textContent='Пожалуйста, выберите тип/тоннаж';
+    return;
+  }
+  if (!pointA) {
+    document.getElementById('formErr').textContent='Пожалуйста, укажите адрес';
+    return;
+  }
+
+  var addr = isMaster ? pointA : ([pointA,pointB].filter(Boolean).join(' → ')||'Уточнить');
+  var hunterType = isMaster ? 'HUNTER_02' : 'HUNTER_01';
+  
+  var payload={client_phone:u.phone,service_id:formSvc,hunter:hunterType,status:'NEW',address:addr,variant_id:formSub};
+  formSvc=null; formSub=''; pointA=''; pointB=''; render();
+  sendOrderSmart(payload,function(){toast('Заявка отправлена ✅');},function(){toast('Сохранено в телефоне ⏳');});
+}
+
+// ==== РАБОЧИЕ ====
+function renderWorkersPage() {
+  tab = 'workers';
+  document.getElementById('tabLabel').textContent = 'Рабочие';
+  var u = getUser();
+  var app = document.getElementById('app');
+  
+  app.innerHTML='<button class="btn-ghost" onclick="go(\'home\')" style="margin-bottom:12px">← На главную</button><div class="card"><div class="flex-between"><div><h1 style="margin:0">Разнорабочие</h1><p class="muted">Бесплатная доска</p></div><span class="badge">Бесплатно</span></div><button class="btn" onclick="showWorkerForm()">+ Подать объявление</button></div><div id="workerForm" class="hidden card"><b>Новое объявление</b><label>Имя *</label><input id="wName" value="'+esc(u.name||'')+'" placeholder="Ваше имя"><label>Город</label><input id="wCity" placeholder="Бишкек"><label>Навык *</label><input id="wSkill" placeholder="Грузчик / Разнорабочий"><div id="wErr" class="err"></div><button class="btn" onclick="submitWorker()">Опубликовать</button></div><div id="workerList" class="muted" style="margin-top:12px">Загрузка...</div>';
+  
+  supa('orders?service_id=eq.workers&order=created_at.desc&limit=50').then(function(j){
+    var cleanWorkers = j.filter(function(o) {
+      var addr = o.address || '';
+      if (addr.indexOf('Абдил') >= 0 || addr.indexOf('Ош базар') >= 0 || addr.indexOf('996704448998') >= 0) return false;
+      return true;
+    });
+
+    var html = cleanWorkers.length ? cleanWorkers.map(function(o){
+      var parts=(o.address||'').split(' | ');
+      return '<div class="card"><b>'+esc(parts[0]||'Без имени')+' • '+esc(o.variant_id||'')+'</b><div class="muted">'+esc(parts[1]||'')+'</div><div style="font-weight:700;margin-top:6px">'+esc(o.client_phone)+'</div><a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none">Позвонить</a></div>';
+    }).join('') : '<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';
+    
+    document.getElementById('workerList').innerHTML=html;
+  }).catch(function(e){
+    document.getElementById('workerList').innerHTML='<div class="err">Нет интернета для загрузки списка</div>';
+  });
+}
+function showWorkerForm(){document.getElementById('workerForm').classList.toggle('hidden');}
+function submitWorker(){var u=getUser();var n=document.getElementById('wName').value.trim(),c=document.getElementById('wCity').value.trim()||'Город не указан',s=document.getElementById('wSkill').value.trim();if(!n||!s){document.getElementById('wErr').textContent='Заполните имя и навык';return;}sendOrderSmart({service_id:'workers',variant_id:s,client_phone:u.phone,address:n+' | '+c,hunter:'BOARD',status:'NEW'},function(){toast('Опубликовано ✅');renderWorkersPage();},function(){toast('Сохранено — уйдёт при интернете ⏳');renderWorkersPage();});}
+
+// ==== МЕЖГОРОД (ТАКСИ) ====
+function renderTaxi(u,app){
+  if(taxiView === 'form') {
+    var fromOpts = CITIES.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+    var toOpts = CITIES.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+    app.innerHTML = '<button class="btn-ghost" onclick="taxiView=\'list\';render()">← Назад</button>' +
+      '<h1>Опубликовать рейс</h1>' +
+      '<div class="card">' +
+      '<label>Откуда</label><select id="tFrom">'+fromOpts+'</select>' +
+      '<label>Куда</label><select id="tTo">'+toOpts+'</select>' +
+      '<label>Дата и время выезда</label><input id="tDate" type="datetime-local">' +
+      '<label>Свободных мест</label><input id="tPax" type="number" value="3" min="1">' +
+      '<label>Цена за место (сом)</label><input id="tPrice" type="number" placeholder="Например: 500">' +
+      '<div id="tErr" class="err"></div>' +
+      '<button class="btn" onclick="submitTaxi()">Опубликовать рейс</button>' +
+      '</div>';
+    return;
+  }
+
+  app.innerHTML = '<div class="flex-between"><h1>Межгород</h1><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="taxiView=\'form\';render()">+ Я еду (Водитель)</button></div>' +
+    '<p class="muted" style="margin-bottom:16px">Рейсы от водителей. Выберите попутную машину и позвоните.</p>' +
+    '<div id="taxiList" class="muted">Загрузка...</div>';
+
+  supa('orders?service_id=eq.intercity_taxi&order=created_at.desc&limit=50').then(function(j){
+    var html = j.length ? j.map(function(o){
+      var parts = (o.address||'').split(' | ');
+      var route = parts[0] || 'Неизвестно';
+      var price = parts[1] || 'Договорная';
+      var dt = o.variant_id || 'Время не указано';
+      var pax = o.hunter || '1'; 
+      return '<div class="card">' +
+        '<div class="flex-between"><b style="font-size:16px">'+esc(route)+'</b><span class="badge">'+esc(dt)+'</span></div>' +
+        '<div class="flex-between" style="margin-top:8px">' +
+          '<div class="muted">Свободных мест: <b style="color:#fff">'+esc(pax)+'</b></div>' +
+          '<div class="price" style="font-size:16px">'+esc(price)+'</div>' +
+        '</div>' +
+        '<div style="font-weight:700;margin-top:8px">'+esc(o.client_phone)+'</div>' +
+        '<a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Позвонить</a>' +
+        '</div>';
+    }).join('') : '<div class="card" style="text-align:center"><span class="muted">Пока нет рейсов. Станьте первым водителем!</span></div>';
+    document.getElementById('taxiList').innerHTML = html;
+  }).catch(function(){
+    document.getElementById('taxiList').innerHTML='<div class="err">Нет интернета для загрузки</div>';
+  });
+}
+
+function submitTaxi(){
+  var u = getUser();
+  var from = document.getElementById('tFrom').value;
+  var to = document.getElementById('tTo').value;
+  var date = document.getElementById('tDate').value;
+  var pax = document.getElementById('tPax').value;
+  var price = document.getElementById('tPrice').value.trim();
+
+  if(from === to) { document.getElementById('tErr').textContent = 'Выберите разные города'; return; }
+  if(!date) { document.getElementById('tErr').textContent = 'Укажите дату и время'; return; }
+
+  var priceStr = price ? price + ' сом' : 'Договорная';
+
+  var payload = {
+    client_phone: u.phone,
+    service_id: 'intercity_taxi',
+    address: from + ' → ' + to + ' | ' + priceStr,
+    variant_id: new Date(date).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}),
+    hunter: String(pax),
+    status: 'NEW'
+  };
+
+  sendOrderSmart(payload, function(){
+    toast('Рейс опубликован ✅');
+    taxiView = 'list';
+    render();
+  }, function(){
+    toast('Сохранено в очереди ⏳');
+    taxiView = 'list';
+    render();
+  });
+}
+
+// ==== ДОСКА ОБЪЯВЛЕНИЙ ====
+var AD_CATS = [{id:'buy',label:'Куплю'},{id:'sell',label:'Продам'},{id:'rent',label:'Аренда'},{id:'job',label:'Работа'}];
+function renderAds(u,app){
+  if(adsView === 'form') {
+    app.innerHTML = '<button class="btn-ghost" onclick="adsView=\'list\';render()">← Назад</button>' +
+      '<h1>Новое объявление</h1>' +
+      '<div class="card">' +
+      '<label>Категория</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
+        AD_CATS.map(function(c){return '<button class="chip '+(pickedAdCat===c.id?'on':'')+'" onclick="pickedAdCat=\''+c.id+'\';render()">'+c.label+'</button>';}).join('')+
+      '</div>' +
+      '<label>Заголовок</label><input id="aTitle" placeholder="Например: Продам телефон">' +
+      '<label>Описание</label><textarea id="aDesc" rows="4" placeholder="Подробности..."></textarea>' +
+      '<label>Цена (сом)</label><input id="aPrice" type="number" placeholder="1000">' +
+      '<div id="aErr" class="err"></div>' +
+      '<button class="btn" onclick="submitAd()">Опубликовать</button>' +
+      '</div>';
+    return;
+  }
+
+  app.innerHTML = '<div class="flex-between"><h1>Доска</h1><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="adsView=\'form\';pickedAdCat=null;render()">+ Подать</button></div>' +
+    '<p class="muted" style="margin-bottom:16px">Купля-продажа и услуги. Публиковать может любой.</p>' +
+    '<div id="adsList" class="muted">Загрузка...</div>';
+
+  supa('orders?service_id=eq.ads_board&order=created_at.desc&limit=50').then(function(j){
+    var html = j.length ? j.map(function(o){
+      var parts = (o.address||'').split(' | ');
+      var title = parts[0] || 'Без названия';
+      var desc = parts[1] || '';
+      var price = parts[2] || 'Договорная';
+      var cat = o.variant_id || '';
+      return '<div class="card">' +
+        '<div class="flex-between"><b style="font-size:16px">'+esc(title)+'</b><span class="price" style="font-size:16px">'+esc(price)+'</span></div>' +
+        '<div class="muted" style="margin-top:8px">'+esc(desc)+'</div>' +
+        '<div class="small" style="margin-top:8px;color:#9B9B9B">Категория: '+esc(cat)+'</div>' +
+        '<div style="font-weight:700;margin-top:6px">'+esc(o.client_phone)+'</div>' +
+        '<a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Позвонить</a>' +
+        '</div>';
+    }).join('') : '<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';
+    document.getElementById('adsList').innerHTML = html;
+  }).catch(function(){
+    document.getElementById('adsList').innerHTML='<div class="err">Нет интернета для загрузки</div>';
+  });
+}
+function submitAd(){
+  var u = getUser();
+  var title = document.getElementById('aTitle').value.trim();
+  var desc = document.getElementById('aDesc').value.trim();
+  var price = document.getElementById('aPrice').value.trim() || 'Договорная';
+  
+  if(!pickedAdCat) { document.getElementById('aErr').textContent = 'Выберите категорию'; return; }
+  if(!title) { document.getElementById('aErr').textContent = 'Введите заголовок'; return; }
+
+  var payload = {
+    client_phone: u.phone,
+    service_id: 'ads_board',
+    variant_id: pickedAdCat,
+    address: title + ' | ' + desc + ' | ' + price,
+    status: 'NEW'
+  };
+
+  sendOrderSmart(payload, function(){
+    toast('Объявление опубликовано ✅');
+    adsView = 'list';
+    render();
+  }, function(){
+    toast('Сохранено в очереди ⏳');
+    adsView = 'list';
+    render();
+  });
+}
+
+// ==== МАРКЕТ (АВТОЗАПЧАСТИ) ====
+function renderMarket(u,app){
+  var subTabs='<div class="sub-tabs"><button class="sub-tab '+(marketSubTab==='auto'?'on':'')+'" onclick="marketSubTab=\'auto\';mkOrigin=null;mkBrand=null;render()">🚗 Автозапчасти</button><button class="sub-tab '+(marketSubTab==='ads'?'on':'')+'" onclick="marketSubTab=\'ads\';render()">🔎 Ищу запчасть</button></div>';
+  if(marketSubTab==='auto') renderAutoCatalog(u,app,subTabs);
+  else renderMarketAds(u,app,subTabs);
+}
+
+function renderAutoCatalog(u,app,subTabs){
+  if(!mkOrigin){
+    var origins = MK_ORIGINS.map(function(o){
+      return '<div class="mk-cat" onclick="mkOrigin=\''+o.id+'\';mkBrand=null;render()"><span class="mk-cat__emoji">'+o.label.split(' ')[0]+'</span><span>'+o.label.split(' ').slice(1).join(' ')+'</span></div>';
+    }).join('');
+    app.innerHTML = subTabs + '<div class="muted" style="margin-top:14px"><b style="color:#F5F3EF">Выберите категорию</b></div><div class="mk-cats">'+origins+'</div>';
+    return;
+  }
+
+  var originObj = MK_ORIGINS.filter(function(x){return x.id===mkOrigin;})[0];
+  if(!mkBrand && originObj.brands.length > 0){
+    var brands = originObj.brands.map(function(b){
+      return '<button class="chip" onclick="mkBrand=\''+b+'\';render()">'+b+'</button>';
+    }).join('');
+    app.innerHTML = subTabs + '<button class="btn-ghost" onclick="mkOrigin=null;render()">← Назад</button><div class="muted" style="margin-top:14px"><b style="color:#F5F3EF">'+originObj.label+'</b> · Выберите марку</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+brands+'</div>';
+    return;
+  }
+
+  var filtered = MK_SELLERS.filter(function(s){
+    if(s.origin !== mkOrigin) return false;
+    if(mkBrand && s.brands.indexOf(mkBrand) < 0) return false;
+    if(mkSearch && !(s.name.toLowerCase().indexOf(mkSearch)>=0 || s.items.join(' ').toLowerCase().indexOf(mkSearch)>=0)) return false;
+    return true;
+  });
+
+  var searchHtml = '<div class="mk-search"><span style="color:#9B9B9B">🔍</span><input placeholder="Поиск продавца или детали..." value="'+esc(mkSearch)+'" oninput="mkSearch=this.value.toLowerCase().trim();render()" autocomplete="off"></div>';
+  var crumbs = '<div class="muted" style="margin-bottom:10px;font-size:13px;margin-top:10px">'+
+    '<a href="#" onclick="mkOrigin=null;mkBrand=null;mkSearch=\'\';render();return false" style="color:#E8B84B;text-decoration:none">← '+originObj.label+'</a>'+
+    (mkBrand ? ' · <b>'+mkBrand+'</b> <button class="pill" style="margin-left:8px;padding:4px 8px" onclick="mkBrand=null;render()">Сбросить</button>' : '') +
+    '</div>';
+
+  var grid = filtered.length ? filtered.map(function(s){
+    var waLink = 'https://wa.me/'+digits(s.phone);
+    var telLink = 'tel:'+digits(s.phone);
+    return '<div class="mk-card">'+
+      '<div class="mk-card__header"><div><div class="mk-card__title">'+esc(s.name)+'</div><div class="mk-card__loc">Сектор <b>'+s.sector+'</b> · Ряд <b>'+s.row+'</b> · Конт. <b>'+s.container+'</b></div></div><div style="text-align:right"><div class="mk-card__price">'+esc(s.priceHint)+'</div><div class="mk-card__loc">'+esc(s.district)+'</div></div></div>'+
+      '<div class="mk-card__loc" style="margin-top:8px">Товары: '+s.items.join(', ')+'</div>'+
+      (s.brands.length ? '<div class="mk-card__brands">'+s.brands.map(function(b){return '<span class="mk-brand">'+b+'</span>';}).join('')+'</div>' : '')+
+      '<div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px">'+
+        '<button onclick="openDelivery('+s.id+')" class="btn-blue" style="margin:0">🚚 Как получить?</button>'+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+          '<a href="'+waLink+'" target="_blank" class="btn-wa" style="margin:0">WhatsApp</a>'+
+          '<a href="'+telLink+'" class="btn-green" style="margin:0">Позвонить</a>'+
+        '</div>'+
+      '</div>'+
+      '</div>';
+  }).join('') : '<div class="mk-empty">В этом секторе пока нет продавцов с такими запчастями.</div>';
+
+  app.innerHTML = subTabs + crumbs + searchHtml + '<div class="muted" style="margin-top:14px"><b style="color:#F5F3EF">Найдено контейнеров:</b> '+filtered.length+'</div><div class="mk-grid">'+grid+'</div>';
+}
+
+// ==== ВКЛАДКА "ИЩУ ЗАПЧАСТЬ" ====
+function renderMarketAds(u, app, subTabs) {
+  if(marketAdsView === 'form') {
+    app.innerHTML = subTabs + 
+      '<button class="btn-ghost" onclick="marketAdsView=\'list\';render()">← Назад к списку</button>' +
+      '<h1>Ищу запчасть</h1>' +
+      '<div class="card">' +
+      '<label>Что ищете? *</label>' +
+      '<input id="maTitle" placeholder="Например: Генератор на Camry 2018">' +
+      '<label>Детали (состояние, срочность)</label>' +
+      '<textarea id="maDesc" rows="3" placeholder="Б/у или новый, оригинал..."></textarea>' +
+      '<div id="maErr" class="err"></div>' +
+      '<button class="btn" onclick="submitMarketAd()">Опубликовать запрос</button>' +
+      '</div>';
+    return;
+  }
+
+  app.innerHTML = subTabs + 
+    '<div class="flex-between" style="margin-top:8px"><div><b>Запросы покупателей</b><p class="muted">Продавцы, найдите деталь и позвоните!</p></div>' +
+    '<button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="marketAdsView=\'form\';render()">+ Ищу запчасть</button></div>' +
+    '<div id="marketAdsList" class="muted" style="margin-top:16px">Загрузка...</div>';
+
+  supa('orders?service_id=eq.market_wanted&order=created_at.desc&limit=50').then(function(j){
+    var html = j.length ? j.map(function(o){
+      var parts = (o.address||'').split(' | ');
+      var title = parts[0] || 'Без названия';
+      var desc = parts[1] || '';
+      return '<div class="card" style="border-left: 4px solid #E8B84B">' +
+        '<div style="font-weight:800;font-size:16px">'+esc(title)+'</div>' +
+        '<div class="muted" style="margin-top:4px">'+esc(desc)+'</div>' +
+        '<div style="font-weight:700;margin-top:12px">📞 '+esc(o.client_phone)+'</div>' +
+        '<div class="small" style="margin-top:4px">'+new Date(o.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'</div>' +
+        '<a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Позвонить клиенту</a>' +
+        '</div>';
+    }).join('') : '<div class="card" style="text-align:center;padding:40px 20px"><span style="font-size:40px">📭</span><br><br><span class="muted">Пока нет запросов. Нажмите "+ Ищу запчасть", чтобы создать первый!</span></div>';
+    
+    document.getElementById('marketAdsList').innerHTML = html;
+  }).catch(function(){
+    document.getElementById('marketAdsList').innerHTML='<div class="err">Нет интернета для загрузки</div>';
+  });
+}
+
+function submitMarketAd() {
+  var u = getUser();
+  var title = document.getElementById('maTitle').value.trim();
+  var desc = document.getElementById('maDesc').value.trim();
+
+  if(!title) { document.getElementById('maErr').textContent = 'Напишите, что ищете'; return; }
+
+  var payload = {
+    client_phone: u.phone,
+    service_id: 'market_wanted',
+    address: title + ' | ' + desc,
+    status: 'NEW'
+  };
+
+  sendOrderSmart(payload, function(){
+    toast('Запрос опубликован ✅');
+    marketAdsView = 'list';
+    render();
+  }, function(){
+    toast('Сохранено в очереди ⏳');
+    marketAdsView = 'list';
+    render();
+  });
+}
+
+// Модалка получения товара
+function openDelivery(sellerId) {
+  currentDeliverySeller = MK_SELLERS.filter(function(s){return s.id===sellerId;})[0];
+  currentDeliveryDistrict = '';
+  document.getElementById('deliveryModal').classList.remove('hidden');
+  renderDeliveryStep1();
+}
+function closeDelivery() {
+  document.getElementById('deliveryModal').classList.add('hidden');
+  currentDeliverySeller = null;
+}
+function renderDeliveryStep1() {
+  var districts = ['Аламедин', 'Асанбай', 'Тунгуч', 'Лебединовка', '10 мкр', 'Ак-Орго', 'Кант'];
+  var chips = districts.map(function(d) {
+    return '<button class="chip" style="margin-bottom:8px" onclick="selectDeliveryDistrict(\''+d+'\')">'+d+'</button>';
+  }).join('');
+  document.getElementById('deliveryBody').innerHTML = 
+    '<h2 style="margin-top:0">Куда доставить?</h2>' +
+    '<p class="muted">Выберите ваш район, чтобы мы могли найти попутчиков или рассчитать доставку.</p>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">' + chips + '</div>';
+}
+function selectDeliveryDistrict(district) {
+  currentDeliveryDistrict = district;
+  renderDeliveryStep2();
+}
+function renderDeliveryStep2() {
+  var s = currentDeliverySeller;
+  document.getElementById('deliveryBody').innerHTML = 
+    '<button class="btn-ghost" style="margin-top:0;margin-bottom:12px" onclick="renderDeliveryStep1()">← Изменить район</button>' +
+    '<h2 style="margin-top:0">Как получить товар?</h2>' +
+    '<p class="muted">Товар от: ' + esc(s.name) + '</p>' +
+    
+    '<div class="card" style="border-color:#E8B84B;cursor:pointer" onclick="confirmDelivery(\'pickup\')">' +
+      '<div class="flex-between"><b style="font-size:16px;color:#E8B84B">🏠 Встреча у продавца</b><span class="price" style="color:#E8B84B">Бесплатно</span></div>' +
+      '<p class="muted" style="margin-top:8px">Забрать вечером из дома продавца. Он живет в районе <b>' + s.district + '</b>. Вы платите только за деталь.</p>' +
+    '</div>' +
+
+    '<div class="card" style="border-color:#4A9EFF;cursor:pointer;margin-top:12px" onclick="confirmDelivery(\'individual\')">' +
+      '<div class="flex-between"><b style="font-size:16px;color:#4A9EFF">⚡ Срочная доставка</b><span class="price" style="color:#4A9EFF">~300 сом</span></div>' +
+      '<p class="muted" style="margin-top:8px">Вызываем такси прямо сейчас. Курьер заберет только ваш товар и привезет в район ' + currentDeliveryDistrict + '.</p>' +
+    '</div>' +
+
+    '<div class="card" style="border-color:#2BD46B;cursor:pointer;margin-top:12px" onclick="confirmDelivery(\'pool\')">' +
+      '<div class="flex-between"><b style="font-size:16px;color:#2BD46B">🤝 Сборная (Эконом)</b><span class="price" style="color:#2BD46B">~100-150 сом</span></div>' +
+      '<p class="muted" style="margin-top:8px">Ждем 2 часа. Ищем других покупателей в район ' + currentDeliveryDistrict + '. Если наберем 3-4 человека, вызовем одну машину и разделим цену поровну.</p>' +
+      '<div class="badge" style="margin-top:8px">Вы платите только водителю</div>' +
+    '</div>';
+}
+function confirmDelivery(type) {
+  var u = getUser();
+  var s = currentDeliverySeller;
+  var payload = {
+    service_id: 'market_delivery',
+    client_phone: u.phone,
+    hunter: 'YANDEX',
+    status: 'NEW',
+    variant_id: type,
+    address: (type === 'pickup' ? 'Самовывоз: ' : 'Доставка: ') + s.sector + ' · Ряд ' + s.row + ' · Конт. ' + s.container + ' → ' + (type === 'pickup' ? s.district : currentDeliveryDistrict)
+  };
+  closeDelivery();
+  if(type === 'pickup') toast('Заявка создана! Свяжитесь с продавцом 🏠');
+  else if(type === 'pool') toast('Заявка в сборную доставку создана! Ждем попутчиков ⏳');
+  else toast('Заявка на срочную доставку создана! 🚀');
+  sendOrderSmart(payload, function(){ go('orders'); }, function(){ go('orders'); });
+}
+
+// ==== МОИ ЗАКАЗЫ ====
 function renderOrders(u,app){
   var q=getQueue();
-  var qHtml=q.length?'<div class="card" style="border:1px solid #E8B84B"><b>⏳ В очереди на отправку: '+q.length+'</b>'+q.map(function(x){return '<div class="muted" style="margin-top:6px">• '+(x.payload.service_id==='city_taxi'?'Такси':(SERVICES[x.payload.service_id]||x.payload.service_id))+' · '+esc(x.payload.address||'')+'</div>';}).join('')+'<button class="btn-ghost" onclick="flushQueue()">🔄 Отправить сейчас</button></div>':'';
+  var qHtml=q.length?'<div class="card" style="border:1px solid #E8B84B"><b>⏳ В очереди на отправку: '+q.length+'</b>'+q.map(function(x){return '<div class="muted" style="margin-top:6px">• '+(SERVICES[x.payload.service_id]||x.payload.service_id)+' · '+esc(x.payload.address||'')+'</div>';}).join('')+'<button class="btn-ghost" onclick="flushQueue()">🔄 Отправить сейчас</button></div>':'';
   app.innerHTML='<h1>Мои заказы</h1>'+qHtml+'<div id="ordersList" class="muted" style="margin-top:12px">Загрузка...</div>';
-  supa('orders?client_phone=eq.'+encodeURIComponent(u.phone)+'&service_id=neq.registration&order=created_at.desc&limit=50').then(function(j){myOrders=j;var active=j.filter(function(o){return o.status==='NEW'||o.status==='ACCEPTED'||o.status==='IN_PROGRESS'||['searching','assigned','arrived','riding'].indexOf(o.taxi_stage)>=0;});var hist=j.filter(function(o){return active.indexOf(o)<0;});var html='';if(active.length){html+='<b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">АКТИВНЫЕ · '+active.length+'</b>'+active.map(function(o){return orderCard(o,true);}).join('');}if(hist.length){html+='<div style="margin-top:18px"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">ИСТОРИЯ</b>'+hist.slice(0,20).map(function(o){return orderCard(o,false);}).join('')+'</div>';}if(!j.length&&!q.length)html='<div class="card" style="text-align:center"><span class="muted">Пока нет заказов.</span></div>';document.getElementById('ordersList').innerHTML=html;}).catch(function(e){document.getElementById('ordersList').innerHTML='<div class="err">Нет интернета для загрузки истории<br>Но заявки в очереди сохранены.</div>';});
+  
+  supa('orders?client_phone=eq.'+encodeURIComponent(u.phone)+'&service_id=neq.registration&order=created_at.desc&limit=50').then(function(j){
+    var active=j.filter(function(o){return o.status==='NEW'||o.status==='ACCEPTED'||o.status==='IN_PROGRESS'||o.status==='TAKEN';});
+    var hist=j.filter(function(o){return active.indexOf(o)<0;});
+    var html='';
+    if(active.length){
+      html+='<b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">АКТИВНЫЕ · '+active.length+'</b>'+active.map(function(o){return orderCard(o,true);}).join('');
+    }
+    if(hist.length){
+      html+='<div style="margin-top:18px"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">ИСТОРИЯ</b>'+hist.slice(0,20).map(function(o){return orderCard(o,false);}).join('')+'</div>';
+    }
+    if(!j.length&&!q.length)html='<div class="card" style="text-align:center"><span class="muted">Пока нет заказов.</span></div>';
+    var el=document.getElementById('ordersList');
+    if(el)el.innerHTML=html;
+  }).catch(function(e){var el=document.getElementById('ordersList');if(el)el.innerHTML='<div class="err">Нет интернета для загрузки истории</div>';});
 }
-function orderCard(o,canCancel){var label=SERVICES[o.service_id]||o.service_id;if(o.service_id==='city_taxi')label='Бишкек Такси';var status={NEW:'В поиске',ACCEPTED:'Принят',IN_PROGRESS:'В работе',DONE:'Завершено',CANCELLED:'Отменено'}[o.status]||o.status;if(o.service_id==='city_taxi')status={searching:'Ищем водителя',assigned:'Водитель едет',arrived:'На месте',riding:'В пути',done:'Завершено',cancelled:'Отменено'}[o.taxi_stage]||status;return '<div class="card"><div class="flex-between"><b>'+esc(label)+(o.variant_id?' · '+esc(o.variant_id):'')+'</b><span class="badge">'+esc(status)+'</span></div>'+(o.price_som?'<div class="price" style="font-size:18px;margin-top:6px">'+o.price_som+' сом</div>':'')+'<div class="muted" style="margin-top:6px">'+esc(o.address||'')+'</div><div class="small">'+new Date(o.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'</div>'+(canCancel?'<button class="btn-red" onclick="cancelOrder(\''+o.id+'\')">Отменить</button>':'')+'</div>';}
-function cancelOrder(id){supa('orders?id=eq.'+id,'PATCH',{status:'CANCELLED',taxi_stage:'cancelled'}).then(function(){toast('Заказ отменён');render();});}
+
+function orderCard(o,canCancel){
+  var label=SERVICES[o.service_id]||o.service_id;
+  if(o.service_id==='market_delivery') label='Доставка запчасти';
+  if(o.service_id==='intercity_taxi') label='Межгород';
+  if(o.service_id==='ads_board') label='Объявление';
+  if(o.service_id==='workers') label='Рабочий';
+  if(o.service_id==='market_wanted') label='Ищу запчасть';
+  
+  var status={NEW:'В поиске',ACCEPTED:'Принят',TAKEN:'В работе',IN_PROGRESS:'В работе',DONE:'Завершено',CANCELLED:'Отменено'}[o.status]||o.status;
+  
+  var badgeClass = 'badge';
+  if(o.variant_id==='pool' && o.status==='NEW') { badgeClass = 'badge-warn'; status='Ждем попутчиков'; }
+  else if(o.variant_id==='pickup' && o.status==='NEW') { badgeClass = 'badge-warn'; status='Свяжитесь с продавцом'; }
+  else if(o.status==='TAKEN' || o.status==='ACCEPTED') { badgeClass = 'badge-warn'; status='Мастер в пути'; }
+
+  // Если заказ принят исполнителем, показываем его контакты
+  var masterInfo = '';
+  if(o.status === 'ACCEPTED' || o.status === 'TAKEN' || o.status === 'IN_PROGRESS') {
+    masterInfo = '<div style="margin-top:12px;padding:12px;background:#2A2A2A;border-radius:8px;border-left:4px solid #2BD46B">' +
+                 '<div class="small" style="color:#2BD46B;font-weight:800;text-transform:uppercase;letter-spacing:1px">Мастер назначен</div>' +
+                 '<div style="font-weight:700;margin-top:6px;font-size:15px">Свяжитесь с исполнителем</div>' +
+                 '<a href="tel:+996700112233" class="btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:8px;padding:10px">📞 Позвонить исполнителю</a>' +
+                 '</div>';
+  }
+
+  return '<div class="card"><div class="flex-between"><b>'+esc(label)+(o.variant_id&&o.service_id!=='market_delivery'&&o.service_id!=='intercity_taxi'?' · '+esc(o.variant_id):'')+'</b><span class="'+badgeClass+'">'+esc(status)+'</span></div>'+
+  '<div class="muted" style="margin-top:6px">📍 '+esc(o.address||'')+'</div>'+
+  '<div class="small">'+new Date(o.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'</div>'+
+  masterInfo +
+  (canCancel?'<button class="btn-red" onclick="cancelOrder(\''+o.id+'\')">Отменить</button>':'')+'</div>';
+}
+function cancelOrder(id){supa('orders?id=eq.'+id,'PATCH',{status:'CANCELLED'}).then(function(){toast('Заказ отменён');render();});}
+
+// ==== СТАРТ ====
 go('home'); updateNetBar(); flushQueue();
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
-</html>
+</body>
+</html>￼Enterg:4px 8px" onclick="mkBrand=null;render()">Сбросить</button>' : '') +
+    '</div>';
+
+  var grid = filtered.length ? filtered.map(function(s){
+    var waLink = 'https://wa.me/'+digits(s.phone);
+    var telLink = 'tel:'+digits(s.phone);
+    return '<div class="mk-card">'+
+      '<div class="mk-card__header"><div><div class="mk-card__title">'+esc(s.name)+'</div><div class="mk-card__loc">Сектор <b>'+s.sector+'</b> · Ряд <b>'+s.row+'</b> · Конт. <b>'+s.container+'</b></div></div><div style="text-align:right"><div class="mk-card__price">'+esc(s.priceHint)+'</div><div class="mk-card__loc">'+esc(s.district)+'</div></div></div>'+
+      '<div class="mk-card__loc" style="margin-top:8px">Товары: '+s.items.join(', ')+'</div>'+
+      (s.brands.length ? '<div class="mk-card__brands">'+s.brands.map(function(b){return '<span class="mk-brand">'+b+'</span>';}).join('')+'</div>' : '')+
+      '<div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px">'+
+        '<button onclick="openDelivery('+s.id+')" class="btn-blue" style="margin:0">🚚 Как получить?</button>'+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+          '<a href="'+waLink+'" target="_blank" class="btn-wa" style="margin:0">WhatsApp</a>'+
+          '<a href="'+telLink+'" class="btn-green" style="margin:0">Позвонить</a>'+
+        '</div>'+
+      '</div>'+
+      '</div>';
+  }).join('') : '<div class="mk-empty">В этом секторе пока нет продавцов с такими запчастями.</div>';
+
+  app.innerHTML = subTabs + crumbs + searchHtml + '<div class="muted" style="margin-top:14px"><b style="color:#F5F3EF">Найдено контейнеров:</b> '+filtered.length+'</div><div class="mk-grid">'+grid+'</div>';
+}
+
+// ==== ВКЛАДКА "ИЩУ ЗАПЧАСТЬ" ====
+function renderMarketAds(u, app, subTabs) {
+  if(marketAdsView === 'form') {
+    app.innerHTML = subTabs + 
+      '<button class="btn-ghost" onclick="marketAdsView=\'list\';render()">← Назад к списку</button>' +
+      '<h1>Ищу запчасть</h1>' +
+      '<div class="card">' +
+      '<label>Что ищете? *</label>' +
+      '<input id="maTitle" placeholder="Например: Генератор на Camry 2018">' +
+      '<label>Детали (состояние, срочность)</label>' +
+      '<textarea id="maDesc" rows="3" placeholder="Б/у или новый, оригинал..."></textarea>' +
+      '<div id="maErr" class="err"></div>' +
+      '<button class="btn" onclick="submitMarketAd()">Опубликовать запрос</button>' +
+      '</div>';
+    return;
+  }
+
+  app.innerHTML = subTabs + 
+    '<div class="flex-between" style="margin-top:8px"><div><b>Запросы покупателей</b><p class="muted">Продавцы, найдите деталь и позвоните!</p></div>' +
+    '<button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="marketAdsView=\'form\';render()">+ Ищу запчасть</button></div>' +
+    '<div id="marketAdsList" class="muted" style="margin-top:16px">Загрузка...</div>';
+
+  supa('orders?service_id=eq.market_wanted&order=created_at.desc&limit=50').then(function(j){
+    var html = j.length ? j.map(function(o){
+      var parts = (o.address||'').split(' | ');
+      var title = parts[0] || 'Без названия';
+      var desc = parts[1] || '';
+      return '<div class="card" style="border-left: 4px solid #E8B84B">' +
+        '<div style="font-weight:800;font-size:16px">'+esc(title)+'</div>' +
+        '<div class="muted" style="margin-top:4px">'+esc(desc)+'</div>' +
+        '<div style="font-weight:700;margin-top:12px">📞 '+esc(o.client_phone)+'</div>' +
+        '<div class="small" style="margin-top:4px">'+new Date(o.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'</div>' +
+        '<a href="tel:'+digits(o.client_phone)+'" class="btn-green" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Позвонить клиенту</a>' +
+        '</div>';
+    }).join('') : '<div class="card" style="text-align:center;padding:40px 20px"><span style="font-size:40px">📭</span><br><br><span class="muted">Пока нет запросов. Нажмите "+ Ищу запчасть", чтобы создать первый!</span></div>';
+    
+    document.getElementById('marketAdsList').innerHTML = html;
+  }).catch(function(){
+    document.getElementById('marketAdsList').innerHTML='<div class="err">Нет интернета для загрузки</div>';
+  });
+}
+
+function submitMarketAd() {
+  var u = getUser();
+  var title = document.getElementById('maTitle').value.trim();
+  var desc = document.getElementById('maDesc').value.trim();
+
+  if(!title) { document.getElementById('maErr').textContent = 'Напишите, что ищете'; return; }
+
+  var payload = {
+    client_phone: u.phone,
+    service_id: 'market_wanted',
+    address: title + ' | ' + desc,
+    status: 'NEW'
+  };
+
+  sendOrderSmart(payload, function(){
+    toast('Запрос опубликован ✅');
+    marketAdsView = 'list';
+    render();
+  }, function(){
+    toast('Сохранено в очереди ⏳');
+    marketAdsView = 'list';
+    render();
+  });
+}
+
+// Модалка получения товара
+function openDelivery(sellerId) {
+  currentDeliverySeller = MK_SELLERS.filter(function(s){return s.id===sellerId;})[0];
+  currentDeliveryDistrict = '';
+  document.getElementById('deliveryModal').classList.remove('hidden');
+  renderDeliveryStep1();
+}
+function closeDelivery() {
+  document.getElementById('deliveryModal').classList.add('hidden');
+  currentDeliverySeller = null;
+}
+function renderDeliveryStep1() {
+  var districts = ['Аламедин', 'Асанбай', 'Тунгуч', 'Лебединовка', '10 мкр', 'Ак-Орго', 'Кант'];
+  var chips = districts.map(function(d) {
+    return '<button class="chip" style="margin-bottom:8px" onclick="selectDeliveryDistrict(\''+d+'\')">'+d+'</button>';
+  }).join('');
