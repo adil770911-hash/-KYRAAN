@@ -1,4 +1,4 @@
-here<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head><style>
 @font-face {
@@ -28,11 +28,13 @@ here<!DOCTYPE html>
 <title>КЫРАААН — Клиент</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#0A0A0A;color:#F5F3EF;font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
+body.no-scroll{overflow:hidden}
 button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}input,textarea,select{font:inherit;color:#fff;width:100%;background:#2A2A2A;border:1px solid #333;border-radius:12px;padding:14px;margin-top:8px;outline:none}
-input:focus,textarea:focus{outline:2px solid rgba(232,184,75,.6)}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px 110px;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{display:flex;gap:12px;align-items:center}.logo-b{width:40px;height:40px;background:#E8B84B;color:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:10px}
+.header-left{display:flex;gap:10px;align-items:center}
+.burger{width:42px;height:42px;min-width:42px;background:#1E1E1E;border:1px solid #333;border-radius:12px;font-size:20px;display:flex;align-items:center;justify-content:center}
+.logo{display:flex;gap:12px;align-items:center}.logo-b{width:40px;height:40px;background:#E8B84B;color:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
 .logo-t{font-weight:900;font-size:16.5px;line-height:1;letter-spacing:.5px}.logo-s{font-size:11px;letter-spacing:.18em;color:#9B9B9B;text-transform:uppercase;margin-top:4px}
 .pill{background:#1E1E1E;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:600;border:1px solid #333}
 .card{background:#1E1E1E;border-radius:16px;padding:16px;margin-top:12px;border:1px solid #2A2A2A}.card2{background:#2A2A2A;border-radius:12px;padding:14px;margin-top:10px}
@@ -41,8 +43,6 @@ h1{font-size:24px;margin:4px 0}.muted{color:#9B9B9B;font-size:13px;line-height:1
 .btn-ghost{width:100%;background:#2A2A2A;color:#9B9B9B;border-radius:12px;padding:12px;font-weight:600;margin-top:8px;border:1px solid #333}
 .btn-green{width:100%;background:#2BD46B;color:#000;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
 .btn-wa{width:100%;background:#25D366;color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
-.btn-blue{width:100%;background:#4A9EFF;color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:10px;text-decoration:none;display:block;text-align:center;border:0}
-.row{display:flex;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .chip{border-radius:999px;padding:9px 14px;background:#1E1E1E;color:#9B9B9B;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid #333;margin:4px}
 .chip.on{background:#E8B84B;color:#000;border-color:#E8B84B}
 .svc{display:flex;gap:12px;align-items:center;width:100%;text-align:left}.svc-ic{width:48px;height:48px;min-width:48px;background:#2A2A2A;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:24px}
@@ -50,99 +50,386 @@ h1{font-size:24px;margin:4px 0}.muted{color:#9B9B9B;font-size:13px;line-height:1
 .nav button{flex:1;padding:8px 2px;font-size:10px;font-weight:700;color:#9B9B9B;border-radius:12px}.nav button.on{background:#2A2A2A;color:#fff}
 .toast{background:#1E1E1E;border-radius:16px;padding:14px;margin:12px 0;font-size:13px;display:flex;gap:8px;border:1px solid #2BD46B;color:#2BD46B;position:fixed;bottom:80px;left:16px;right:16px;z-index:1000}
 .badge{display:inline-block;background:#15281D;color:#2BD46B;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;border:1px solid #2BD46B}
-.badge-warn{background:#2A2415;color:#E8B84B;border:1px solid #E8B84B}
-.price{color:#E8B84B;font-weight:900;font-size:22px}
-.hidden{display:none!important}
-label{font-size:12px;color:#9B9B9B;display:block;margin-top:12px}
-.err{color:#FF6B6B;font-size:13px;margin-top:8px;line-height:1.4}
+.badge-warn{background:#2A2415;color:#E8B84B;border:1px solid #E8B84B}.badge-gray{background:#2A2A2A;color:#9B9B9B;border:1px solid #333}
+.price{color:#E8B84B;font-weight:900;font-size:22px}.hidden{display:none!important}
+label{font-size:12px;color:#9B9B9B;display:block;margin-top:12px}.err{color:#FF6B6B;font-size:13px;margin-top:8px;line-height:1.4}
 .flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.netbar{position:fixed;top:0;left:0;right:0;z-index:999;background:#FF6B6B;color:#000;text-align:center;font-size:12px;font-weight:800;padding:6px;display:none}
-.netbar.show{display:block}
-.sub-tabs{display:flex;gap:8px;margin:12px 0 4px}
-.sub-tab{flex:1;padding:12px;border-radius:12px;background:#1E1E1E;color:#9B9B9B;font-weight:700;font-size:14px;text-align:center;border:1px solid #333}
-.sub-tab.on{background:#E8B84B;color:#000;border-color:#E8B84B}
-.mk-search{display:flex;align-items:center;background:#1E1E1E;border-radius:12px;padding:10px 14px;gap:10px;margin-top:10px;border:1px solid #333}
-.mk-search input{background:transparent;border:0;margin:0;padding:0;flex:1}
-.mk-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.mk-cat{aspect-ratio:1.5;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:14px;cursor:pointer;position:relative;overflow:hidden;color:#fff;background:#2A2A2A;border:1px solid #333}
-.mk-cat span{position:relative;z-index:1}
-.mk-cat__emoji{position:absolute;top:10px;right:12px;font-size:24px;z-index:1;opacity:.9}
-.mk-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-.mk-card{background:#1E1E1E;border-radius:14px;padding:16px;display:flex;flex-direction:column;border:1px solid #333}
-.mk-card__header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
-.mk-card__title{font-weight:800;font-size:16px;line-height:1.2}
-.mk-card__price{font-weight:900;font-size:18px;color:#E8B84B;text-align:right}
-.mk-card__loc{font-size:13px;color:#9B9B9B;margin-top:4px;line-height:1.4}
-.mk-card__loc b{color:#F5F3EF}
-.mk-card__brands{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.mk-brand{font-size:11px;background:#2A2A2A;padding:4px 8px;border-radius:6px;color:#9B9B9B;border:1px solid #333}
-.mk-card__actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.mk-card__actions a{padding:12px;margin:0;font-size:14px}
-.mk-card__actions button{padding:12px;margin:0;font-size:14px}
-.mk-empty{text-align:center;padding:40px 20px;color:#9B9B9B;font-size:14px;grid-column:1/-1}
+.netbar{position:fixed;top:0;left:0;right:0;z-index:999;background:#FF6B6B;color:#000;text-align:center;font-size:12px;font-weight:800;padding:6px;display:none}.netbar.show{display:block}
+.sub-tabs{display:flex;gap:8px;margin:12px 0 4px}.sub-tab{flex:1;padding:12px;border-radius:12px;background:#1E1E1E;color:#9B9B9B;font-weight:700;font-size:14px;text-align:center;border:1px solid #333}.sub-tab.on{background:#E8B84B;color:#000;border-color:#E8B84B}
+.mk-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mk-cat{aspect-ratio:1.5;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:14px;cursor:pointer;position:relative;overflow:hidden;color:#fff;background:#2A2A2A;border:1px solid #333}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:flex;align-items:flex-end;justify-content:center}
-.modal-content{background:#1A1A1A;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:24px;border:1px solid #333;border-bottom:0;max-height:90vh;overflow-y:auto;position:relative}
-.modal-close{position:absolute;top:16px;right:16px;font-size:24px;color:#9B9B9B;cursor:pointer}
-.ver-list{margin:12px 0;padding:0;list-style:none}
-.ver-list li{background:#2A2A2A;border:1px solid #333;border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px}
-.ver-list li b{color:#E8B84B}
+.modal-content{background:#1A1A1A;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:24px;border:1px solid #333;border-bottom:0;max-height:90vh;overflow-y:auto;position:relative;overscroll-behavior:contain}
+.ver-list{margin:12px 0;padding:0;list-style:none}.ver-list li{background:#2A2A2A;border:1px solid #333;border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px}.ver-list li b{color:#E8B84B}
+.accept-box{background:#15281D;border:1px solid #2BD46B;border-radius:12px;padding:12px;margin-top:10px}
+.wait-box{background:#2A2415;border:1px solid #E8B84B;border-radius:12px;padding:12px;margin-top:10px}
+.warn-banner{background:#2A1515;border:1px solid #FF6B6B;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12.5px;line-height:1.4;color:#FF8A8A;font-weight:700}
+.goods-box{background:#222;border:1px solid #333;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12.5px;line-height:1.4;color:#D8D8D8}
+.code-box{background:#15281D;border:1px solid #2BD46B;border-radius:12px;padding:14px;margin-top:12px;text-align:center}
+.code-digits{font-size:28px;font-weight:900;letter-spacing:6px;color:#2BD46B;margin:6px 0}
+/* ГАМБУРГЕР */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;display:none}
+.drawer-overlay.show{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:86%;max-width:340px;background:#141414;border-right:1px solid #333;z-index:2001;transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;padding:18px 16px 30px;overscroll-behavior:contain}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.drawer-title{font-weight:900;font-size:18px}
+.drawer-close{width:36px;height:36px;background:#2A2A2A;border-radius:999px;font-size:18px}
+.drawer-section{margin-top:20px}
+.drawer-section-title{font-size:11px;letter-spacing:.16em;color:#9B9B9B;text-transform:uppercase;margin-bottom:8px}
+.drawer-item{background:#1E1E1E;border:1px solid #2A2A2A;border-radius:14px;padding:12px;margin-top:8px;cursor:pointer}
+.drawer-item:active{border-color:#E8B84B}
+.drawer-item-top{display:flex;gap:10px;align-items:center}
+.drawer-item-ic{width:42px;height:42px;min-width:42px;background:#2A2A2A;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.drawer-item-name{font-weight:800;font-size:14px;line-height:1.2}
+.drawer-item-sub{font-size:12px;color:#9B9B9B;margin-top:2px}
+/* ЛОКАЦИИ В МОДАЛКЕ */
+.loc-item{background:#161616;border:1px solid #2A2A2A;border-radius:12px;margin-top:8px;overflow:hidden}
+.loc-item.open{border-color:#E8B84B}
+.loc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;cursor:pointer;font-size:14px;font-weight:800}
+.loc-head-sub{font-size:11px;color:#9B9B9B;font-weight:400;margin-top:2px}
+.loc-arrow{color:#9B9B9B;transition:transform .2s;font-size:12px}
+.loc-item.open .loc-arrow{transform:rotate(180deg)}
+.loc-body{display:none;padding:0 12px 12px}
+.loc-item.open .loc-body{display:block}
+.schedule-line{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #3A3A3A}
+.schedule-line:last-child{border-bottom:0}
+.schedule-day{color:#9B9B9B}.schedule-time{font-weight:700}
+.addr-box{background:#222;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;font-size:13px;line-height:1.4}
 </style>
 </head>
 <body>
-<div class="netbar" id="netbar">⚠️ НЕТ ИНТЕРНЕТА — заявки сохраняются в телефоне и уйдут сами</div>
+<div class="netbar" id="netbar">⚠️ НЕТ ИНТЕРНЕТА</div>
+
+<!-- ГАМБУРГЕР -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><div class="drawer-title">☰ Меню</div><button class="drawer-close" onclick="toggleDrawer(false)">×</button></div>
+  <div class="muted">КЫРАААН — точки, адреса и график работы</div>
+  <div id="drawerList"></div>
+  <div class="card" style="margin-top:20px"><b>📞 Поддержка КЫРАААН</b><p class="muted" style="margin-top:6px">WhatsApp: +996 704 448 998<br>Пишите, если нужна помощь.</p><a class="btn-wa" href="https://wa.me/996704448998?text=Здравствуйте! Вопрос по КЫРАААН" target="_blank">Написать в WhatsApp</a></div>
+</aside>
+
 <div class="wrap">
 <header>
-  <div class="logo"><div class="logo-b">🦅</div><div><div class="logo-t">КЫРАААН</div><div class="logo-s" id="tabLabel">Главная</div></div></div>
-  <div style="display:flex;gap:8px"><button class="pill" id="phonePill" onclick="logout()">📞 Выйти</button></div>
+  <div class="header-left">
+    <button class="burger" onclick="toggleDrawer(true)">☰</button>
+    <div class="logo"><div class="logo-b">🦅</div><div><div class="logo-t">КЫРАААН</div><div class="logo-s" id="tabLabel">Главная</div></div></div>
+  </div>
+  <div><button class="pill" id="phonePill" onclick="logout()">📞 Выйти</button></div>
 </header>
 <div id="app"></div>
 </div>
+
 <nav class="nav"><div class="nav-in">
-  <button data-tab="home" onclick="go('home')">🏠<br>Главная</button>
-  <button data-tab="market" onclick="go('market')">🛍️<br>Маркет</button>
-  <button data-tab="taxi" onclick="go('taxi')">🚕<br>Межгород</button>
-  <button data-tab="ads" onclick="go('ads')">📢<br>Доска</button>
-  <button data-tab="orders" onclick="go('orders')">📦<br>Заказы</button>
+<button data-tab="home" onclick="go('home')">🏠<br>Главная</button>
+<button data-tab="market" onclick="go('market')">🛍️<br>Маркет</button>
+<button data-tab="taxi" onclick="go('taxi')">🚕<br>Межгород</button>
+<button data-tab="ads" onclick="go('ads')">📢<br>Доска</button>
+<button data-tab="orders" onclick="go('orders')">📦<br>Заказы</button>
 </div></nav>
-<div id="deliveryModal" class="modal-overlay hidden" onclick="if(event.target===this) closeDelivery()"><div class="modal-content"><div class="modal-close" onclick="closeDelivery()">×</div><div id="deliveryBody"></div></div></div>
+
 <script>
 var SUPA_URL='https://eevkhnenjrskpupvtkgi.supabase.co';
 var SUPA_KEY='sb_publishable_6tNocMb7Mv9HqcjVaKxDDQ_PfK1DkXe';
-var KEY='kyraan_user_v1', QKEY='kyraan_queue_v1', TAXI_VER_KEY='kyraan_taxi_verified_v1';
+var KEY='kyraan_user_v1', QKEY='kyraan_queue_v1', TAXI_VER_KEY='kyraan_taxi_verified_v1', PENDING_REG_KEY='kyraan_pending_reg_v1';
 var VERIFY_WA='996704448998';
+var DISCLAIMER='КЫРАААН не несёт ответственности за транзакции. Обязательно убедитесь по видео/звонку перед оплатой и получением товара.';
+var pendingLink='';
+var regStep=1, regPending=null;
+
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function digits(v){return String(v||'').replace(/\D/g,'');}
 function normPhone(v){if(!v)return'';if(v.indexOf('+996')===0)return '+996'+digits(v.slice(4)).slice(0,9);var d=digits(v);if(!d)return'';if(d.indexOf('996')===0)d=d.slice(3);else if(d[0]==='0')d=d.slice(1);return '+996'+d.slice(0,9);}
 function validPhone(v){return /^\+996\d{9}$/.test(v);}
 function getUser(){try{var r=localStorage.getItem(KEY);if(!r)return null;var p=JSON.parse(r);return validPhone(p.phone)?p:null;}catch(e){return null;}}
 function toast(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.className='toast';t.innerHTML='✅ '+esc(m);setTimeout(function(){t.className='hidden';},5000);}
-function logout(){localStorage.removeItem(KEY);render();}
-function getQueue(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]');}catch(e){return [];}}
+function logout(){localStorage.removeItem(KEY);regStep=1;regPending=null;render();}
+function getQueue(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]');}catch(e){return []}}
 function setQueue(q){localStorage.setItem(QKEY,JSON.stringify(q));}
 function isTaxiVerified(){try{return localStorage.getItem(TAXI_VER_KEY)==='1';}catch(e){return false;}}
 function setTaxiVerified(){localStorage.setItem(TAXI_VER_KEY,'1');}
 function updateNetBar(){var bar=document.getElementById('netbar');var q=getQueue();if(!navigator.onLine||q.length>0){bar.classList.add('show');bar.textContent=q.length?('⏳ В очереди: '+q.length+' заявок — уйдут сами'):'⚠️ НЕТ ИНТЕРНЕТА';}else{bar.classList.remove('show');}}
-window.addEventListener('online',function(){updateNetBar();flushQueue();});
-window.addEventListener('offline',updateNetBar);
-function supa(path,method,body){
-  var ctrl=new AbortController(); var timer=setTimeout(function(){ctrl.abort();},8000);
-  return fetch(SUPA_URL+'/rest/v1/'+path,{method:method||'GET',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:body?JSON.stringify(body):undefined,signal:ctrl.signal}).then(function(r){clearTimeout(timer);return r.json().then(function(j){if(!r.ok)throw new Error('Supabase '+r.status+': '+((j&&j.message)||JSON.stringify(j).slice(0,120)));return j;});}).catch(function(e){clearTimeout(timer);if(e.name==='AbortError')throw new Error('Таймаут 8 сек');throw new Error(e.message||'Failed to fetch');});
+window.addEventListener('online',function(){updateNetBar();flushQueue();});window.addEventListener('offline',updateNetBar);
+
+function updateBodyScrollLock(){
+  var drawerOpen=document.getElementById('drawer').classList.contains('show');
+  var modalOpen=!!(document.getElementById('placeModal')||document.getElementById('disclaimerModal'));
+  document.body.classList.toggle('no-scroll', drawerOpen||modalOpen);
 }
-function sendOrderSmart(payload,onOk,onQueued){
-  return supa('orders','POST',[payload]).then(function(j){if(onOk)onOk(j);return j;}).catch(function(e){
-    var isNetwork=e.message.indexOf('Failed to fetch')>=0||e.message.indexOf('fetch failed')>=0||e.message.indexOf('Таймаут')>=0||e.message.indexOf('network')>=0;
-    if(isNetwork){var q=getQueue();q.push({payload:payload,created_at:new Date().toISOString(),error:e.message});setQueue(q);updateNetBar();if(onQueued)onQueued(e);else toast('Нет интернета — заявка сохранена ⏳');}
-    else{alert('Сервер не принял заявку:\n\n'+e.message);if(onQueued)onQueued(e);}
-    return null;
-  });
-}
+
+function supa(path,method,body){var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},8000);return fetch(SUPA_URL+'/rest/v1/'+path,{method:method||'GET',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'},body:body?JSON.stringify(body):undefined,signal:ctrl.signal}).then(function(r){clearTimeout(timer);return r.json().then(function(j){if(!r.ok)throw new Error('Supabase '+r.status+': '+((j&&j.message)||JSON.stringify(j).slice(0,120)));return j;});}).catch(function(e){clearTimeout(timer);if(e.name==='AbortError')throw new Error('Таймаут 8 сек');throw new Error(e.message||'Failed to fetch');});}
+
+function sendOrderSmart(payload,onOk,onQueued){return supa('orders','POST',[payload]).then(function(j){if(onOk)onOk(j);return j;}).catch(function(e){var isNetwork=e.message.indexOf('Failed to fetch')>=0||e.message.indexOf('fetch failed')>=0||e.message.indexOf('Таймаут')>=0||e.message.indexOf('network')>=0;if(isNetwork){var q=getQueue();q.push({payload:payload,created_at:new Date().toISOString(),error:e.message});setQueue(q);updateNetBar();if(onQueued)onQueued(e);else toast('Нет интернета — заявка сохранена ⏳');}else{alert('Сервер не принял заявку:\n\n'+e.message);if(onQueued)onQueued(e);}return null;});}
 function flushQueue(){var q=getQueue();if(!q.length)return;if(!navigator.onLine)return;var item=q[0];supa('orders','POST',[item.payload]).then(function(){q.shift();setQueue(q);updateNetBar();toast('Очередь: заявка отправлена ✅');if(q.length)flushQueue();else render();}).catch(function(){updateNetBar();});}
-setInterval(flushQueue,15000); setInterval(updateNetBar,5000);
-var SERVICES={evacuator:'Эвакуатор',manipulator:'Манипулятор',cargo:'Грузоперевозки',plumber:'Сантехник',electrician:'Электрик',cleaning:'Клининг',welder:'Сварщик',fridge:'Ремонт холодильника',washer:'Ремонт стиральной',tv:'Телемастер',hour:'Мастер на час',ac_repair:'Ремонт кондиционеров'};
+setInterval(flushQueue,15000);setInterval(updateNetBar,5000);
+
+/* ===== ГРАФИК 09:00 — 18:00 Пн–Вс ===== */
+var DAYS=[['Пн','Понедельник'],['Вт','Вторник'],['Ср','Среда'],['Чт','Четверг'],['Пт','Пятница'],['Сб','Суббота'],['Вс','Воскресенье']];
+function sched(){
+  var arr=[];
+  for(var i=0;i<7;i++) arr.push({open:'09:00',close:'18:00',closed:false});
+  return arr;
+}
+
+/* ===== ТОЧКИ, АДРЕСА, ТЕЛЕФОНЫ, ТОВАРЫ ===== */
+var PLACES=[
+ {section:'Хозмаги — Бишкек',items:[
+   {icon:'🧹',name:'Хозмаг',sub:'Бишкек · хозмаг',kind:'address',desc:'Хозмаг — всё для дома: бытовая химия, инструменты, посуда, хозтовары. Бишкек.',locations:[
+     {id:'a1',label:'Ак-Эмир · 1 линия, 12',address:'г. Бишкек, рынок Ак-Эмир, 1 линия, 12',phone:'+996 555 101 101',schedule:sched(),goods:['хозтовары','цемент','шифер','дрель','инструмент','бытовая химия','посуда','крепеж']},
+     {id:'a2',label:'Ак-Эмир · 1 линия, 13',address:'г. Бишкек, рынок Ак-Эмир, 1 линия, 13',phone:'+996 555 101 102',schedule:sched(),goods:['хозтовары','бытовая химия','инструмент','посуда','электрика','цемент','шифер']},
+     {id:'a3',label:'Ак-Эмир · 2 линия, 5',address:'г. Бишкек, рынок Ак-Эмир, 2 линия, 5',phone:'+996 555 101 103',schedule:sched(),goods:['хозтовары','дрель','перфоратор','инструмент','крепеж','посуда','краска']}
+   ]},
+   {icon:'🛍️',name:'Таттан',sub:'Бишкек · хозмаг',kind:'address',desc:'Таттан — хозмаг: хозтовары, бытовая химия, инструмент. Бишкек. 4 адреса.',locations:[
+     {id:'a1',label:'Таттан · 1 линия, 14',address:'г. Бишкек, рынок Таттан, 1 линия, 14',phone:'+996 700 202 101',schedule:sched(),goods:['хозтовары','бытовая химия','инструмент','посуда','электрика','крепеж','цемент','шифер']},
+     {id:'a2',label:'Таттан · 1 линия, 15',address:'г. Бишкек, рынок Таттан, 1 линия, 15',phone:'+996 700 202 102',schedule:sched(),goods:['хозтовары','дрель','болгарка','инструмент','крепеж','посуда']},
+     {id:'a3',label:'Таттан · 2 линия, 8',address:'г. Бишкек, рынок Таттан, 2 линия, 8',phone:'+996 700 202 103',schedule:sched(),goods:['хозтовары','бытовая химия','сантехника','электрика','посуда','инструмент']},
+     {id:'a4',label:'Таттан · 2 линия, 9',address:'г. Бишкек, рынок Таттан, 2 линия, 9',phone:'+996 700 202 104',schedule:sched(),goods:['хозтовары','цемент','шифер','дрель','гвозди','краска','инструмент']}
+   ]},
+   {icon:'🏬',name:'Баткен базар',sub:'Бишкек · хозмаг',kind:'address',desc:'Баткен базар — хозмаг: хозтовары, бытовая химия, инструмент. Бишкек.',locations:[
+     {id:'a1',label:'Баткен базар · ряд 3, 21',address:'г. Бишкек, Баткенский базар, ряд 3, 21',phone:'+996 770 303 101',schedule:sched(),goods:['хозтовары','цемент','шифер','дрель','гвозди','краска','инструмент','посуда']},
+     {id:'a2',label:'Баткен базар · ряд 3, 22',address:'г. Бишкек, Баткенский базар, ряд 3, 22',phone:'+996 770 303 102',schedule:sched(),goods:['хозтовары','бытовая химия','инструмент','крепеж','посуда','электрика']}
+   ]},
+   {icon:'🧹',name:'Табылга',sub:'Бишкек · хозмаг',kind:'address',desc:'Табылга — хозмаг: хозтовары, бытовая химия, инструмент. Бишкек.',locations:[
+     {id:'a1',label:'Табылга · блок А, 4',address:'г. Бишкек, рынок Табылга, блок А, 4',phone:'+996 707 404 101',schedule:sched(),goods:['хозтовары','бытовая химия','инструмент','дрель','перфоратор','посуда','крепеж']},
+     {id:'a2',label:'Табылга · блок А, 5',address:'г. Бишкек, рынок Табылга, блок А, 5',phone:'+996 707 404 102',schedule:sched(),goods:['хозтовары','цемент','шифер','инструмент','посуда','крепеж']},
+     {id:'a3',label:'Табылга · блок Б, 11',address:'г. Бишкек, рынок Табылга, блок Б, 11',phone:'+996 707 404 103',schedule:sched(),goods:['хозтовары','электрика','сантехника','инструмент','бытовая химия']}
+   ]},
+   {icon:'🏪',name:'Чекиш-ата',sub:'Бишкек · хозмаг',kind:'address',desc:'Чекиш-ата — хозмаг: хозтовары, бытовая химия, инструмент. Бишкек.',locations:[
+     {id:'a1',label:'Чекиш-ата · ряд 2, 7',address:'г. Бишкек, рынок Чекиш-ата, ряд 2, 7',phone:'+996 550 505 101',schedule:sched(),goods:['хозтовары','цемент','шифер','инструмент','бытовая химия','посуда','крепеж']},
+     {id:'a2',label:'Чекиш-ата · ряд 2, 8',address:'г. Бишкек, рынок Чекиш-ата, ряд 2, 8',phone:'+996 550 505 102',schedule:sched(),goods:['хозтовары','дрель','болгарка','крепеж','электрика','посуда']}
+   ]}
+ ]},
+ {section:'Автозапчасти — только Дордой',items:[
+   {icon:'🚙',name:'Автозапчасти Дордой',sub:'Дордой · запчасти',kind:'container',desc:'Автозапчасти Дордой — запчасти для японских, китайских, европейских авто. Новые и б/у.',locations:[
+     {id:'c1',label:'Контейнер 1',address:'г. Бишкек, рынок Дордой, 10 линия, конт. 101',phone:'+996 559 606 101',schedule:sched(),goods:['автозапчасти','масла','фильтры','колодки','запчасти японских авто','б/у запчасти']},
+     {id:'c2',label:'Контейнер 2',address:'г. Бишкек, рынок Дордой, 10 линия, конт. 102',phone:'+996 559 606 102',schedule:sched(),goods:['автозапчасти','запчасти китайских авто','расходники','фильтры','ремни']},
+     {id:'c3',label:'Контейнер 3',address:'г. Бишкек, рынок Дордой, 11 линия, конт. 204',phone:'+996 559 606 103',schedule:sched(),goods:['автозапчасти','запчасти европейских авто','б/у запчасти','электрика']}
+   ]}
+ ]},
+ {section:'Аренда',items:[
+   {icon:'🛠️',name:'Аренда инструментов',sub:'Прокат инструментов',kind:'point',desc:'Аренда инструментов — дрель, болгарка, перфоратор и др.',locations:[
+     {id:'p1',label:'Основная точка',address:'г. Бишкек, ул. Ибраимова 115',phone:'+996 704 448 998',schedule:sched(),goods:['аренда дрели','болгарки','перфоратора','инструмента']}
+   ]}
+ ]},
+ {section:'Услуги',items:[
+   {icon:'⚡',name:'Авто электрик',sub:'Диагностика, проводка, стартер, генератор',kind:'point',desc:'Автоэлектрик — диагностика электрики, ремонт проводки, стартер, генератор, аккумулятор, свет.',locations:[
+     {id:'p1',label:'Основная точка',address:'г. Бишкек, ул. Анкара (выезд по городу)',phone:'+996 705 707 101',schedule:sched(),goods:['диагностика электрики','ремонт проводки','стартер','генератор','свечи','свет']}
+   ]},
+   {icon:'🔧',name:'СТО',sub:'Ремонт, замена масла, ходовая',kind:'point',desc:'СТО — ремонт авто, замена масла и фильтров, ходовая, тормоза, диагностика.',locations:[
+     {id:'p1',label:'Основная точка',address:'г. Бишкек, ул. 7-апреля 120',phone:'+996 705 707 102',schedule:sched(),goods:['ремонт авто','замена масла','фильтры','ходовая','тормоза','диагностика']}
+   ]}
+ ]}
+];
+
+function locWord(p,n){
+  if(p.kind==='address'){
+    if(n===1) return '1 адрес';
+    if(n>=2 && n<=4) return n+' адреса';
+    return n+' адресов';
+  }
+  if(p.kind==='container'){
+    if(n===1) return '1 контейнер';
+    if(n>=2 && n<=4) return n+' контейнера';
+    return n+' контейнеров';
+  }
+  return '';
+}
+
+function formatLocationAddress(loc){
+  if(!loc.address) return '';
+  return '<div class="addr-box">📍 <b>Адрес:</b> '+esc(loc.address)+'</div>';
+}
+
+function formatGoods(loc){
+  if(!loc.goods) return '';
+  var arr=Array.isArray(loc.goods)?loc.goods:String(loc.goods).split(',');
+  arr=arr.map(function(x){return String(x).trim();}).filter(Boolean).slice(0,20);
+  if(!arr.length) return '';
+  return '<div class="goods-box">🛒 <b>Товары:</b> '+arr.map(esc).join(', ')+'</div>';
+}
+
+function formatLocationPhone(loc){
+  if(!loc.phone) return '<div class="muted" style="padding:6px 0">📞 Телефон не указан</div>';
+  var safe=esc(loc.phone), d=digits(loc.phone);
+  return '<div style="margin:8px 0;padding:10px;background:#15281D;border:1px solid #2BD46B;border-radius:10px">'
+    + '<b style="font-size:12px;color:#9B9B9B">📞 ТЕЛЕФОН</b>'
+    + '<div style="font-size:18px;font-weight:900;margin:4px 0">'+safe+'</div>'
+    + '<a href="tel:'+d+'" onclick="event.preventDefault();event.stopPropagation();showDisclaimerAndGo(\'tel:'+d+'\')" style="display:block;background:#2BD46B;color:#000;text-align:center;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;font-size:14px">📞 Позвонить</a>'
+    + '<a href="https://wa.me/'+d+'" onclick="event.preventDefault();event.stopPropagation();showDisclaimerAndGo(\'https://wa.me/'+d+'\')" target="_blank" style="display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:800;text-decoration:none;font-size:14px;margin-top:8px">💬 WhatsApp</a>'
+    + '<div class="small" style="color:#E8B84B;margin-top:8px;font-weight:700">⚠️ КЫРАААН не несёт ответственности за транзакции. Убедитесь по видео/звонку.</div>'
+    + '</div>';
+}
+
+function formatLocationSchedule(loc){
+  var s=loc.schedule||sched();
+  return s.map(function(day,idx){
+    var label=DAYS[idx][1];
+    var val=day.closed?'Выходной':day.open+' — '+day.close;
+    return '<div class="schedule-line"><span class="schedule-day">'+label+'</span><span class="schedule-time">'+val+'</span></div>';
+  }).join('');
+}
+
+function toggleDrawer(open){
+  document.getElementById('drawer').classList.toggle('show',open);
+  document.getElementById('drawerOverlay').classList.toggle('show',open);
+  if(open) renderDrawer();
+  updateBodyScrollLock();
+}
+
+function renderDrawer(){
+  var html=PLACES.map(function(sec,si){
+    return '<div class="drawer-section"><div class="drawer-section-title">'+esc(sec.section)+'</div>'
+      + sec.items.map(function(p,ii){
+          var locCount=p.kind ? ' · '+locWord(p,p.locations.length) : '';
+          return '<div class="drawer-item" onclick="openPlaceModal('+si+','+ii+')">'
+            + '<div class="drawer-item-top"><div class="drawer-item-ic">'+p.icon+'</div>'
+              + '<div><div class="drawer-item-name">'+esc(p.name)+'</div>'
+              + '<div class="drawer-item-sub">'+esc(p.sub)+locCount+'</div></div>'
+              + '<div style="margin-left:auto">›</div></div>'
+          + '</div>';
+        }).join('')
+      + '</div>';
+  }).join('');
+  document.getElementById('drawerList').innerHTML=html;
+}
+
+function openPlaceModal(si,ii){
+  closePlaceModal();
+  var p=PLACES[si].items[ii];
+  var locsHtml=p.locations.map(function(loc){
+    var addrHtml=formatLocationAddress(loc);
+    var goodsHtml=formatGoods(loc);
+    var phoneHtml=formatLocationPhone(loc);
+    var schedHtml=formatLocationSchedule(loc);
+    var showSub=(p.kind!=='address' && loc.address);
+    return '<div class="loc-item" onclick="event.stopPropagation();this.classList.toggle(\'open\')">'
+      + '<div class="loc-head"><div><b>'+esc(loc.label)+'</b>'+(showSub?'<div class="loc-head-sub">'+esc(loc.address)+'</div>':'')+'</div><span class="loc-arrow">▾</span></div>'
+      + '<div class="loc-body">'
+        + addrHtml
+        + goodsHtml
+        + phoneHtml
+        + '<b style="font-size:11px;letter-spacing:.1em;color:#E8B84B;display:block;margin-top:10px">🕐 ГРАФИК РАБОТЫ</b>'
+        + '<div style="margin-top:6px">'+schedHtml+'</div>'
+      + '</div>'
+    + '</div>';
+  }).join('');
+  var locCount=p.kind ? ' · '+locWord(p,p.locations.length) : '';
+  var m=document.createElement('div');
+  m.className='modal-overlay'; m.style.display='flex'; m.id='placeModal'; m.style.zIndex='3000';
+  m.onclick=function(e){ if(e.target===m) closePlaceModal(); };
+  m.innerHTML='<div class="modal-content" onclick="event.stopPropagation()">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">'
+      + '<div style="display:flex;gap:10px;align-items:center"><div class="drawer-item-ic">'+p.icon+'</div><div><h2 style="margin:0;font-size:18px">'+esc(p.name)+'</h2><div class="small">'+esc(p.sub)+locCount+'</div></div></div>'
+      + '<button onclick="closePlaceModal()" style="font-size:24px;padding:4px 10px">×</button>'
+    + '</div>'
+    + '<p class="muted" style="margin-top:10px">'+esc(p.desc)+'</p>'
+    + '<div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div>'
+    + locsHtml
+    + (p.name.indexOf('Дордой')>=0 ? '<button class="btn" style="margin-top:12px;padding:12px" onclick="closePlaceModal();toggleDrawer(false);go(\'market\')">Заказать запчасть →</button>' : '')
+    + '</div>';
+  document.body.appendChild(m);
+  updateBodyScrollLock();
+}
+
+function closePlaceModal(){
+  var m=document.getElementById('placeModal');
+  if(m) m.remove();
+  updateBodyScrollLock();
+}
+
+/* ===== ПРЕДУПРЕЖДЕНИЕ ПЕРЕД СВЯЗЬЮ ===== */
+function executeExternalLink(link){
+  if(!link) return;
+  if(link.indexOf('tel:')===0){ location.href=link; return; }
+  var a=document.createElement('a');
+  a.href=link; a.target='_blank'; a.rel='noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function showDisclaimerAndGo(link){
+  pendingLink=link;
+  var old=document.getElementById('disclaimerModal'); if(old) old.remove();
+  var m=document.createElement('div');
+  m.className='modal-overlay'; m.id='disclaimerModal'; m.style.display='flex'; m.style.zIndex='4000';
+  m.onclick=function(e){ if(e.target===m){ m.remove(); updateBodyScrollLock(); } };
+  m.innerHTML='<div class="modal-content" onclick="event.stopPropagation()" style="text-align:center">'
+    + '<div style="font-size:40px">⚠️</div>'
+    + '<h2 style="margin-top:6px;font-size:19px">Предупреждение КЫРАААН</h2>'
+    + '<div class="warn-banner" style="margin-top:10px">'+esc(DISCLAIMER)+'</div>'
+    + '<button class="btn" style="margin-top:16px" onclick="proceedDisclaimer()">Продолжить</button>'
+    + '<button class="btn-ghost" onclick="cancelDisclaimer()">Отмена</button>'
+    + '</div>';
+  document.body.appendChild(m);
+  updateBodyScrollLock();
+}
+function proceedDisclaimer(){
+  var m=document.getElementById('disclaimerModal'); if(m) m.remove();
+  var link=pendingLink; pendingLink='';
+  updateBodyScrollLock();
+  executeExternalLink(link);
+}
+function cancelDisclaimer(){
+  var m=document.getElementById('disclaimerModal'); if(m) m.remove();
+  pendingLink=''; updateBodyScrollLock();
+}
+function showContactWarning(idx,title,type,link){ showDisclaimerAndGo(link); }
+
+/* ===== РЕГИСТРАЦИЯ ЧЕРЕЗ WHATSAPP ===== */
+function startReg(){
+  var ph=normPhone(document.getElementById('regPhone').value);
+  if(!validPhone(ph)){document.getElementById('regErr').textContent='Введите +996 и 9 цифр';return;}
+  var name=(document.getElementById('regName').value||'').trim()||ph;
+  var code=String(Math.floor(1000+Math.random()*9000));
+  regPending={phone:ph,name:name,code:code};
+  try{localStorage.setItem(PENDING_REG_KEY,JSON.stringify(regPending));}catch(e){}
+  regStep=2;
+  render();
+}
+function confirmReg(){
+  if(!regPending){ regStep=1; render(); return; }
+  var inp=document.getElementById('regCode');
+  var v=inp?inp.value.trim():'';
+  if(v!==String(regPending.code)){
+    document.getElementById('regErr2').textContent='Неверный код. Введите код подтверждения из WhatsApp.';
+    return;
+  }
+  var u={phone:regPending.phone,name:regPending.name};
+  localStorage.setItem(KEY,JSON.stringify(u));
+  sendOrderSmart({client_phone:u.phone,service_id:'registration',hunter:'CLIENT',status:'REGISTERED',address:u.name,executor_phone:null},null,null);
+  try{localStorage.removeItem(PENDING_REG_KEY);}catch(e){}
+  regStep=1; regPending=null;
+  toast('Номер подтверждён! Добро пожаловать!');
+  render();
+}
+function backReg(){ regStep=1; regPending=null; try{localStorage.removeItem(PENDING_REG_KEY);}catch(e){} render(); }
+
+function renderAuth(app){
+  if(!regPending){ try{var r=localStorage.getItem(PENDING_REG_KEY); if(r) regPending=JSON.parse(r);}catch(e){} }
+  if(regStep===2 && regPending){
+    var waText=encodeURIComponent('Здравствуйте! Регистрация в КЫРАААН.\nМой номер: '+regPending.phone+'\nМоё имя: '+regPending.name+'\nКод подтверждения: '+regPending.code);
+    var waLink='https://wa.me/'+VERIFY_WA+'?text='+waText;
+    app.innerHTML='<div style="text-align:center;margin-top:28px"><div class="logo-b" style="width:64px;height:64px;margin:0 auto;font-size:32px">🦅</div><h1 style="font-size:24px;margin-top:18px">Подтверждение номера</h1><p class="muted">Отправьте код в WhatsApp на номер +996 704 448 998 и введите его ниже</p></div>'
+      + '<div class="card">'
+        + '<div class="small">Ваш номер:</div><div style="font-weight:900;font-size:18px;margin-top:4px">'+esc(regPending.phone)+'</div>'
+        + '<div class="code-box"><div class="small" style="color:#9B9B9B">КОД ПОДТВЕРЖДЕНИЯ</div><div class="code-digits">'+esc(regPending.code)+'</div><div class="small">Отправьте этот код в WhatsApp для подтверждения номера</div></div>'
+        + '<a class="btn-wa" href="'+waLink+'" target="_blank" rel="noopener">Отправить код в WhatsApp</a>'
+        + '<label>Введите код из WhatsApp</label><input id="regCode" inputmode="numeric" placeholder="Например: '+esc(regPending.code)+'" maxlength="6">'
+        + '<div id="regErr2" class="err"></div>'
+        + '<button class="btn" onclick="confirmReg()">✅ Подтвердить номер</button>'
+        + '<button class="btn-ghost" onclick="backReg()">← Изменить номер</button>'
+      + '</div>'
+      + '<div class="warn-banner" style="margin-top:14px">⚠️ '+esc(DISCLAIMER)+'</div>';
+    return;
+  }
+  app.innerHTML='<div style="text-align:center;margin-top:28px"><div class="logo-b" style="width:64px;height:64px;margin:0 auto;font-size:32px">🦅</div><h1 style="font-size:26px;margin-top:18px">Добро пожаловать в КЫРАААН</h1><p class="muted">Зарегистрируйтесь по номеру телефона через WhatsApp</p></div>'
+    + '<div class="card"><label>Телефон * · +996</label><input id="regPhone" value="+996" inputmode="tel" placeholder="+996 704 644 876"><label>Ваше имя (по желанию)</label><input id="regName" placeholder="Например, Азамат"><div id="regErr" class="err"></div><button class="btn" onclick="startReg()">Подтвердить номер через WhatsApp →</button><div class="small" style="margin-top:10px;text-align:center">На номер WhatsApp +996 704 448 998 придёт код подтверждения</div></div>'
+    + '<div class="warn-banner" style="margin-top:14px">⚠️ '+esc(DISCLAIMER)+'</div>';
+}
+
+var SERVICES={evacuator:'Эвакуатор',manipulator:'Манипулятор',cargo:'Грузоперевозки',plumber:'Сантехник',electrician:'Электрик',cleaning:'Клининг',welder:'Сварщик',fridge:'Ремонт холодильника',washer:'Ремонт стиральной',tv:'Телемастер',hour:'Мастер на час',ac_repair:'Ремонт кондиционеров',market_part:'Маркет — запчасть',pool_chat:'Попутчики',workers:'Рабочие',intercity_taxi:'Межгород',board_ad:'Доска объявлений',registration:'Регистрация'};
 var SERVICE_ICONS={evacuator:'🛻',manipulator:'🏗️',cargo:'🚚',plumber:'🚰',electrician:'⚡',cleaning:'✨',welder:'🔥',fridge:'❄️',washer:'🧺',tv:'📺',hour:'🧰',ac_repair:'❄️'};
 var HUNTER_02=['plumber','electrician','cleaning','welder','fridge','washer','tv','hour','ac_repair'];
 var SUBS={evacuator:['Sprinter'],manipulator:['3т','5т','8т','10т'],cargo:['Porter','Sprinter будка','Sprinter бортовой']};
-var CATS=[{id:'intl',label:'Международная'},{id:'domestic',label:'Внутренняя'},{id:'agro',label:'Агропродукция'},{id:'buy',label:'Куплю'},{id:'sell',label:'Продам'}];
+var CITIES=['Бишкек','Ош','Джалал-Абад','Баткен','Талас','Нарын','Каракол','Чолпон-Ата','Балыкчы','Токмок','Кант','Кара-Балта','Узген','Кара-Куль','Таш-Кумыр','Кызыл-Кия','Сулюкта','Исфана','Кербен','Тюп'];
 var MK_ORIGINS=[
  {id:'japan',label:'🇯🇵 Японские',brands:['Toyota','Lexus','Honda','Nissan','Mazda','Subaru','Mitsubishi','Suzuki']},
  {id:'china',label:'🇨🇳 Китайские',brands:['Changan','Chery','Haval','Geely','BYD','Exeed','Jetour','Omoda','Tank','Great Wall']},
@@ -154,104 +441,73 @@ var MK_ORIGINS=[
  {id:'razbor',label:'🔧 Разбор',brands:['Toyota','Honda','Nissan','BMW','Audi','Mercedes','Volkswagen','Chevrolet','Ford','Lada (ВАЗ)']},
  {id:'consum',label:'🛢️ Расходники',brands:[]}
 ];
-var CITIES=['Бишкек','Ош','Джалал-Абад','Баткен','Талас','Нарын','Каракол','Чолпон-Ата','Балыкчы','Токмок','Кант','Кара-Балта','Узген','Кара-Куль','Таш-Кумыр','Кызыл-Кия','Сулюкта','Исфана','Кербен','Тюп'];
-var tab='home'; var formSvc=null, formSub='', pointA='', pointB='';
-var marketSubTab='auto', mkOrigin=null, mkBrand=null, mkSearch='';
-var currentDeliverySeller=null, currentDeliveryDistrict='';
-var adsView='list', adsActive=null, adsFilter='all';
-var taxiView='list'; var pickedAdCat=null; var marketAdsView='list'; var loadedSellers=[];
-function go(t){tab=t;document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});document.getElementById('tabLabel').textContent={home:'Главная',market:'Маркет',taxi:'Межгород',ads:'Доска',orders:'Мои заказы'}[t]||'Главная';render();if(t==='market')checkAndShowPoolAlert();}
-function render(){try{updateNetBar();var u=getUser();var app=document.getElementById('app');document.getElementById('phonePill').textContent=u?(u.phone+' · Выйти'):'Войти';if(!u){app.innerHTML='<div style="text-align:center;margin-top:28px"><div class="logo-b" style="width:64px;height:64px;margin:0 auto;font-size:32px">🦅</div><h1 style="font-size:26px;margin-top:18px">Добро пожаловать в КЫРАААН</h1><p class="muted">Зарегистрируйтесь по номеру телефона</p></div><div class="card"><label>Телефон * · +996</label><input id="regPhone" value="+996" inputmode="tel" placeholder="+996 704 644 876"><div class="small" style="margin-top:6px">+996 и 9 цифр</div><label>Ваше имя (по желанию)</label><input id="regName" placeholder="Например, Азамат"><div id="regErr" class="err"></div><button class="btn" onclick="doReg()">Зарегистрироваться</button></div>';return;}if(tab==='home')renderHome(u,app);else if(tab==='market')renderMarket(u,app);else if(tab==='taxi')renderTaxi(u,app);else if(tab==='ads')renderAds(u,app);else if(tab==='orders')renderOrders(u,app);else if(tab==='workers')renderWorkersPage();}catch(e){document.getElementById('app').innerHTML='<div class="card"><b>Ошибка загрузки</b><p class="muted">Перезагрузите страницу. Ошибка: '+esc(e.message)+'</p><button class="btn" onclick="location.reload()">Перезагрузить</button></div>';}}
-function doReg(){var ph=normPhone(document.getElementById('regPhone').value);if(!validPhone(ph)){document.getElementById('regErr').textContent='Введите +996 и 9 цифр';return;}var name=(document.getElementById('regName').value||'').trim()||ph;localStorage.setItem(KEY,JSON.stringify({phone:ph,name:name}));sendOrderSmart({client_phone:ph,service_id:'registration',hunter:'CLIENT',status:'REGISTERED',address:name},null,null);toast('Добро пожаловать!');render();}
+var AD_CATS=[{id:'buy',label:'Куплю'},{id:'sell',label:'Продам'},{id:'rent',label:'Аренда'},{id:'job',label:'Работа'}];
+var tab='home';var formSvc=null,formSub='',pointA='',pointB='';
+var marketSubTab='auto',mkOrigin=null,mkBrand=null;
+var taxiView='list';var pickedAdCat=null;var adsView='list',adsFilter='all';
+
+function go(t){tab=t;toggleDrawer(false);document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});document.getElementById('tabLabel').textContent={home:'Главная',market:'Маркет',taxi:'Межгород',ads:'Доска',orders:'Мои заказы',workers:'Рабочие'}[t]||'Главная';render();if(t==='market')checkAndShowPoolAlert();}
+function render(){try{updateNetBar();var u=getUser();var app=document.getElementById('app');document.getElementById('phonePill').textContent=u?(u.phone+' · Выйти'):'Войти';if(!u){renderAuth(app);return;}if(tab==='home')renderHome(u,app);else if(tab==='market')renderMarket(u,app);else if(tab==='taxi')renderTaxi(u,app);else if(tab==='ads')renderAds(u,app);else if(tab==='orders')renderOrders(u,app);else if(tab==='workers')renderWorkersPage();}catch(e){document.getElementById('app').innerHTML='<div class="card"><b>Ошибка загрузки</b><p class="muted">'+esc(e.message)+'</p><button class="btn" onclick="location.reload()">Перезагрузить</button></div>';}}
+
 function renderHome(u,app){
   var marketBtn='<button class="card" style="width:100%;text-align:left;border:1px solid #E8B84B" onclick="go(\'market\')"><div class="flex-between"><div><b style="font-size:16px">🛍️ Маркет</b><div class="muted" style="margin-top:4px">Автозапчасти · Кудайберген</div></div><span class="badge-warn badge">Новое</span></div></button>';
   var workersBtn='<button class="card" style="width:100%;text-align:left;margin-top:10px" onclick="renderWorkersPage()"><div class="flex-between"><div><b style="font-size:16px">👷 Рабочие</b><div class="muted" style="margin-top:4px">Разнорабочие и грузчики</div></div>›</div></button>';
+  var menuBtn='<button class="card" style="width:100%;text-align:left;margin-top:10px" onclick="toggleDrawer(true)"><div class="flex-between"><div><b style="font-size:16px">☰ Места и график работы</b><div class="muted" style="margin-top:4px">Хозмаги Бишкек · Дордой — автозапчасти · Аренда инструментов · Авто электрик · СТО</div></div>›</div></button>';
   var h1='<h1>Что нужно?</h1><p class="muted">Зашёл, выбрал — и всё.</p>';
-  var h01='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">СПЕЦТЕХНИКА</b></div>';
+  var warn='<div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div>';
+  var h01='<div style="margin-top:22px"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">СПЕЦТЕХНИКА</b></div>';
   var h01list=['evacuator','manipulator','cargo'].map(function(id){return '<div class="card"><button class="svc" onclick="openForm(\''+id+'\')"><span class="svc-ic">'+(SERVICE_ICONS[id]||'🛠️')+'</span><span style="flex:1"><b>'+SERVICES[id]+'</b></span>›</button>'+(formSvc===id?formHtml():'')+'</div>';}).join('');
-  var h02='<div style="margin-top:22px" class="flex-between"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">МАСТЕРА</b></div>';
+  var h02='<div style="margin-top:22px"><b style="font-size:12px;letter-spacing:.14em;color:#9B9B9B">МАСТЕРА</b></div>';
   var h02list=HUNTER_02.map(function(id){return '<div class="card"><button class="svc" onclick="openForm(\''+id+'\')"><span class="svc-ic">'+(SERVICE_ICONS[id]||'🛠️')+'</span><span style="flex:1"><b>'+SERVICES[id]+'</b></span>›</button>'+(formSvc===id?formHtml():'')+'</div>';}).join('');
-  app.innerHTML=h1+marketBtn+workersBtn+h01+h01list+h02+h02list;
+  app.innerHTML=h1+warn+marketBtn+workersBtn+menuBtn+h01+h01list+h02+h02list;
 }
 function openForm(id){formSvc=id;formSub=(SUBS[id]&&SUBS[id].length>0)?SUBS[id][0]:'';pointA='';pointB='';render();}
-function formHtml(){
-  var isMaster=HUNTER_02.indexOf(formSvc)>=0;var subsHtml='';
-  if(SUBS[formSvc]){subsHtml='<div style="margin-top:12px"><label style="margin-top:0">Выберите тип/тоннаж *</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+SUBS[formSvc].map(function(s){return '<button class="chip '+(formSub===s?'on':'')+'" onclick="formSub=\''+s+'\';render()">'+s+'</button>';}).join('')+'</div></div>';}
-  var pointsHtml=isMaster?'<label>Ваш адрес (Куда ехать мастеру) *</label><input id="formA" value="'+esc(pointA)+'" placeholder="Улица, дом, квартира" oninput="pointA=this.value">':'<label>Точка А (Откуда)</label><input id="formA" value="'+esc(pointA)+'" placeholder="Адрес" oninput="pointA=this.value"><label>Точка Б (Куда)</label><input id="formB" value="'+esc(pointB)+'" placeholder="Адрес" oninput="pointB=this.value">';
-  return '<div class="card2" style="border:1px solid #E8B84B"><b>Оформление — '+esc(SERVICES[formSvc])+'</b>'+subsHtml+pointsHtml+'<div id="formErr" class="err"></div><button class="btn" onclick="submitService()">Отправить заявку</button><button class="btn-ghost" onclick="formSvc=null;render()">Отмена</button></div>';
+function formHtml(){var isMaster=HUNTER_02.indexOf(formSvc)>=0;var subsHtml='';if(SUBS[formSvc]){subsHtml='<div style="margin-top:12px"><label style="margin-top:0">Выберите тип/тоннаж *</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+SUBS[formSvc].map(function(s){return '<button class="chip '+(formSub===s?'on':'')+'" onclick="formSub=\''+s+'\';render()">'+s+'</button>';}).join('')+'</div></div>';}var pointsHtml=isMaster?'<label>Ваш адрес (Куда ехать мастеру) *</label><input id="formA" value="'+esc(pointA)+'" placeholder="Улица, дом, квартира" oninput="pointA=this.value">':'<label>Точка А (Откуда)</label><input id="formA" value="'+esc(pointA)+'" placeholder="Адрес" oninput="pointA=this.value"><label>Точка Б (Куда)</label><input id="formB" value="'+esc(pointB)+'" placeholder="Адрес" oninput="pointB=this.value">';return '<div class="card2" style="border:1px solid #E8B84B"><b>Оформление — '+esc(SERVICES[formSvc])+'</b>'+subsHtml+pointsHtml+'<div id="formErr" class="err"></div><button class="btn" onclick="submitService()">Отправить заявку</button><button class="btn-ghost" onclick="formSvc=null;render()">Отмена</button></div>';}
+function submitService(){var u=getUser();var isMaster=HUNTER_02.indexOf(formSvc)>=0;if(SUBS[formSvc]&&!formSub){document.getElementById('formErr').textContent='Пожалуйста, выберите тип/тоннаж';return;}if(!pointA){document.getElementById('formErr').textContent='Пожалуйста, укажите адрес';return;}var addr=isMaster?pointA:([pointA,pointB].filter(Boolean).join(' → ')||'Уточнить');var hunterType=isMaster?'HUNTER_02':'HUNTER_01';var payload={client_phone:u.phone,service_id:formSvc,hunter:hunterType,status:'NEW',address:addr,variant_id:formSub,executor_phone:null};var svcName=SERVICES[formSvc];formSvc=null;formSub='';pointA='';pointB='';render();sendOrderSmart(payload,function(){showSuccessModal(svcName,addr);},function(){toast('Сохранено в телефоне ⏳');});}
+function showSuccessModal(svc,addr){var m=document.createElement('div');m.className='modal-overlay';m.style.display='flex';m.id='successModal';m.onclick=function(e){if(e.target===m)closeSuccessModal();};m.innerHTML='<div class="modal-content" style="text-align:center"><div style="font-size:48px">✅</div><h2>Заявка отправлена!</h2><p class="muted">'+esc(svc)+'<br>'+esc(addr)+'</p><div class="wait-box" style="text-align:left">⏳ <b>Ожидаем исполнителя...</b><br><span class="small">Как только исполнитель примет заказ — вам откроется его номер телефона.</span></div><div class="warn-banner" style="margin-top:10px">⚠️ '+esc(DISCLAIMER)+'</div><button class="btn" onclick="closeSuccessModal();go(\'orders\')">Мои заказы →</button><button class="btn-ghost" onclick="closeSuccessModal()">Остаться здесь</button></div>';document.body.appendChild(m);}
+function closeSuccessModal(){var m=document.getElementById('successModal');if(m)m.remove();}
+function renderOrders(u,app){
+  app.innerHTML='<h1>Мои заказы</h1><p class="muted">Номер исполнителя откроется только после того, как он примет заказ.</p><div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div><div id="ordersList" class="muted" style="margin-top:12px">Загрузка...</div><button class="btn-ghost" onclick="render()">🔄 Обновить</button>';
+  supa('orders?client_phone=eq.'+encodeURIComponent(u.phone)+'&order=created_at.desc&limit=50').then(function(j){var list=j.filter(function(o){return o.service_id!=='registration';});if(!list.length){document.getElementById('ordersList').innerHTML='<div class="card" style="text-align:center"><span class="muted">Пока нет заказов.</span></div>';return;}document.getElementById('ordersList').innerHTML=list.map(function(o){var isAccepted=o.status==='ACCEPTED';var isDone=o.status==='DONE';var isNew=o.status==='NEW';var statusBadge=isAccepted?'<span class="badge">✅ Принят исполнителем</span>':isDone?'<span class="badge">🏁 Выполнен</span>':'<span class="badge-gray badge">⏳ Ожидает исполнителя</span>';var phoneBlock='';if(isAccepted && o.executor_phone){phoneBlock='<div class="accept-box"><b>🎉 Исполнитель принял ваш заказ!</b><div style="margin-top:8px"><b>📞 Номер исполнителя:</b><div class="price" style="font-size:20px;margin-top:4px">'+esc(o.executor_phone)+'</div><a class="btn-green" href="tel:'+digits(o.executor_phone)+'" onclick="event.preventDefault();showDisclaimerAndGo(\'tel:'+digits(o.executor_phone)+'\')">📞 Позвонить исполнителю</a><a class="btn-wa" href="https://wa.me/'+digits(o.executor_phone)+'" onclick="event.preventDefault();showDisclaimerAndGo(\'https://wa.me/'+digits(o.executor_phone)+'\')" target="_blank">💬 WhatsApp исполнителю</a></div></div><button class="btn" onclick="completeOrder(\''+o.id+'\')">✅ Заказ выполнен</button>';}else if(isNew){phoneBlock='<div class="wait-box"><b>⏳ Ожидаем исполнителя...</b><br><span class="small">Номер исполнителя откроется здесь, как только кто-то примет заказ.</span></div>';}else if(isDone){phoneBlock='<div class="small">Заказ завершён. Спасибо!</div>';}return '<div class="card"><div class="flex-between"><b>'+esc(SERVICES[o.service_id]||o.service_id)+'</b>'+statusBadge+'</div><div class="muted" style="margin-top:6px">📍 '+esc(o.address||'')+' '+(o.variant_id?'· '+esc(o.variant_id):'')+'</div><div class="small" style="margin-top:6px">'+new Date(o.created_at).toLocaleString('ru-RU')+'</div>'+phoneBlock+'</div>';}).join('');}).catch(function(){var q=getQueue();document.getElementById('ordersList').innerHTML=q.length?'<div class="card">⏳ В очереди: '+q.length+'</div>':'<div class="err">Нет интернета</div>';});
 }
-function submitService(){
-  var u=getUser();var isMaster=HUNTER_02.indexOf(formSvc)>=0;
-  if(SUBS[formSvc]&&!formSub){document.getElementById('formErr').textContent='Пожалуйста, выберите тип/тоннаж';return;}
-  if(!pointA){document.getElementById('formErr').textContent='Пожалуйста, укажите адрес';return;}
-  var addr=isMaster?pointA:([pointA,pointB].filter(Boolean).join(' → ')||'Уточнить');
-  var hunterType=isMaster?'HUNTER_02':'HUNTER_01';
-  var payload={client_phone:u.phone,service_id:formSvc,hunter:hunterType,status:'NEW',address:addr,variant_id:formSub};
-  formSvc=null;formSub='';pointA='';pointB='';render();
-  sendOrderSmart(payload,function(){toast('Заявка отправлена ✅');},function(){toast('Сохранено в телефоне ⏳');});
-}
-// РАБОЧИЕ
-function renderWorkersPage(){tab='workers';document.getElementById('tabLabel').textContent='Рабочие';var u=getUser();var app=document.getElementById('app');app.innerHTML='<button class="btn-ghost" onclick="go(\'home\')" style="margin-bottom:12px">← На главную</button><div class="card"><div class="flex-between"><div><h1 style="margin:0">Разнорабочие</h1><p class="muted">Бесплатная доска</p></div><span class="badge">Бесплатно</span></div><button class="btn" onclick="showWorkerForm()">+ Подать объявление</button></div><div id="workerForm" class="hidden card"><b>Новое объявление</b><label>Имя *</label><input id="wName" value="'+esc(u.name||'')+'" placeholder="Ваше имя"><label>Город</label><input id="wCity" placeholder="Бишкек"><label>Навык *</label><input id="wSkill" placeholder="Грузчик / Разнорабочий"><div id="wErr" class="err"></div><button class="btn" onclick="submitWorker()">Опубликовать</button></div><div id="workerList" class="muted" style="margin-top:12px">Загрузка...</div>';
- supa('orders?service_id=eq.workers&order=created_at.desc&limit=50').then(function(j){var html=j.length?j.map(function(o){var parts=(o.address||'').split(' | ');return '<div class="card"><b>'+esc(parts[0]||'Без имени')+' • '+esc(o.variant_id||'')+'</b><div class="muted">'+esc(parts[1]||'')+'</div><div style="font-weight:700;margin-top:6px">'+esc(o.client_phone)+'</div><button onclick="showContactWarning(0,\'Рабочему\',\'call\',\'tel:'+digits(o.client_phone)+'\')" class="btn-green">Позвонить</button></div>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';document.getElementById('workerList').innerHTML=html;}).catch(function(){document.getElementById('workerList').innerHTML='<div class="err">Нет интернета для загрузки списка</div>';});
-}
+function completeOrder(id){if(!confirm('Заказ выполнен?'))return;supa('orders?id=eq.'+id,'PATCH',{status:'DONE'}).then(function(){toast('Заказ завершён ✅');render();});}
+function renderWorkersPage(){tab='workers';document.getElementById('tabLabel').textContent='Рабочие';var u=getUser();var app=document.getElementById('app');app.innerHTML='<button class="btn-ghost" onclick="go(\'home\')" style="margin-bottom:12px">← На главную</button><div class="card"><h1 style="margin:0">Разнорабочие</h1><p class="muted">Бесплатная доска</p><button class="btn" onclick="showWorkerForm()">+ Подать объявление</button></div><div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div><div id="workerForm" class="hidden card"><b>Новое объявление</b><label>Имя *</label><input id="wName" value="'+esc(u.name||'')+'"><label>Город</label><input id="wCity" placeholder="Бишкек"><label>Навык *</label><input id="wSkill" placeholder="Грузчик / Разнорабочий"><div id="wErr" class="err"></div><button class="btn" onclick="submitWorker()">Опубликовать</button></div><div id="workerList" class="muted" style="margin-top:12px">Загрузка...</div>';supa('orders?service_id=eq.workers&order=created_at.desc&limit=50').then(function(j){document.getElementById('workerList').innerHTML=j.length?j.map(function(o){var parts=(o.address||'').split(' | ');return '<div class="card"><b>'+esc(parts[0]||'Без имени')+' • '+esc(o.variant_id||'')+'</b><div class="muted">'+esc(parts[1]||'')+'</div><div style="font-weight:700;margin-top:6px">'+esc(o.client_phone)+'</div><button onclick="showContactWarning(0,\'Рабочему\',\'call\',\'tel:'+digits(o.client_phone)+'\')" class="btn-green">Позвонить</button></div>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';}).catch(function(){document.getElementById('workerList').innerHTML='<div class="err">Нет интернета</div>';});}
 function showWorkerForm(){document.getElementById('workerForm').classList.toggle('hidden');}
-function submitWorker(){var u=getUser();var n=document.getElementById('wName').value.trim(),c=document.getElementById('wCity').value.trim()||'Город не указан',s=document.getElementById('wSkill').value.trim();if(!n||!s){document.getElementById('wErr').textContent='Заполните имя и навык';return;}sendOrderSmart({service_id:'workers',variant_id:s,client_phone:u.phone,address:n+' | '+c,hunter:'BOARD',status:'NEW'},function(){toast('Опубликовано ✅');renderWorkersPage();},function(){toast('Сохранено — уйдёт при интернете ⏳');renderWorkersPage();});}
-// МАРКЕТ
+function submitWorker(){var u=getUser();var n=document.getElementById('wName').value.trim(),c=document.getElementById('wCity').value.trim()||'Город не указан',s=document.getElementById('wSkill').value.trim();if(!n||!s){document.getElementById('wErr').textContent='Заполните имя и навык';return;}sendOrderSmart({service_id:'workers',variant_id:s,client_phone:u.phone,address:n+' | '+c,hunter:'BOARD',status:'NEW',executor_phone:null},function(){toast('Опубликовано ✅');renderWorkersPage();});}
 function renderMarket(u,app){
   var subTabs='<div class="sub-tabs"><button class="sub-tab '+(marketSubTab==='auto'?'on':'')+'" onclick="marketSubTab=\'auto\';mkOrigin=null;render()">🚗 Автозапчасти</button><button class="sub-tab '+(marketSubTab==='pool'?'on':'')+'" onclick="marketSubTab=\'pool\';render()">🤝 Попутчики</button></div>';
   if(marketSubTab==='pool'){renderPoolChatInsideMarket(u,app,subTabs);return;}
-  var catsHtml=MK_ORIGINS.map(function(o){return '<div class="mk-cat" onclick="mkOrigin=\''+o.id+'\';render()"><span class="mk-cat__emoji">›</span><span>'+o.label+'</span></div>';}).join('');
+  var catsHtml=MK_ORIGINS.map(function(o){return '<div class="mk-cat" onclick="mkOrigin=\''+o.id+'\';render()"><span>'+o.label+'</span></div>';}).join('');
   var backBtn=mkOrigin?'<button class="btn-ghost" onclick="mkOrigin=null;mkBrand=null;render()">← Назад к категориям</button>':'';
   var brandsHtml='';
   if(mkOrigin){var origin=MK_ORIGINS.find(function(x){return x.id===mkOrigin;});brandsHtml='<h3>'+origin.label+'</h3><div style="display:flex;flex-wrap:wrap">'+origin.brands.map(function(b){return '<button class="chip '+(mkBrand===b?'on':'')+'" onclick="mkBrand=\''+b+'\';render()">'+b+'</button>';}).join('')+'</div><div class="card"><b>Оставить заявку на запчасть</b><label>Что нужно?</label><input id="mkNeed" placeholder="Например: фара левая"><label>Телефон</label><input value="'+esc(u.phone)+'" disabled><button class="btn" onclick="submitMarketOrder()">Отправить заявку</button></div>';}
-  app.innerHTML='<h1>Маркет</h1><p class="muted">Автозапчасти · Кудайберген</p>'+subTabs+backBtn+'<div class="mk-cats">'+catsHtml+'</div>'+brandsHtml+'<div class="card" style="margin-top:16px"><b>⚠️ Внимание</b><p class="muted">КЫРАААН — справочная служба. Договаривайтесь напрямую с продавцом.</p></div>';
+  app.innerHTML='<h1>Маркет</h1><p class="muted">Автозапчасти · Кудайберген</p><div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div>'+subTabs+backBtn+'<div class="mk-cats">'+catsHtml+'</div>'+brandsHtml;
 }
-function submitMarketOrder(){var u=getUser();var need=document.getElementById('mkNeed');var v=need?need.value.trim():'';if(!v)return alert('Напишите, что нужно');sendOrderSmart({client_phone:u.phone,service_id:'market_part',hunter:'MARKET',status:'NEW',address:(mkOrigin||'')+' | '+(mkBrand||'')+' | '+v},function(){toast('Заявка отправлена ✅');render();});}
-// ПОПУТЧИКИ
-function renderPoolChatInsideMarket(u,app,subTabs){
-  app.innerHTML=subTabs+'<div style="background:#2A1515;border:1px solid #FF6B6B;border-radius:12px;padding:12px;margin-bottom:16px;font-size:12px;color:#FF6B6B;line-height:1.4;text-align:center"><b>⚠️ ВНИМАНИЕ:</b> КЫРАААН — только справочная служба. Договаривайтесь напрямую в WhatsApp.</div><div class="card"><b>Оставить заявку:</b><textarea id="poolMsg" rows="2" placeholder="Например: Еду с Кудайберга в Кант, есть место. Скинемся на такси." style="margin-top:8px"></textarea><button class="btn" onclick="submitPoolMsg()">Опубликовать</button></div><h3 style="margin-top:24px">Лента объявлений</h3><div id="poolFeed" class="muted">Загрузка...</div>';
-  loadPoolFeed();
-}
-function loadPoolFeed(){var feed=document.getElementById('poolFeed');if(!feed)return;var u=getUser();supa('orders?service_id=eq.pool_chat&order=created_at.desc&limit=50').then(function(res){if(!res||!res.length){feed.innerHTML='<div class="card" style="text-align:center;padding:20px">Пока нет заявок. Будьте первым!</div>';return;}feed.innerHTML=res.map(function(o){var isAuthor=(o.client_phone===u.phone);return '<div class="card" style="border-left:4px solid #2BD46B"><div style="display:flex;justify-content:space-between"><div style="font-size:11px;color:#9B9B9B">'+new Date(o.created_at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div>'+(isAuthor?'<button onclick="deletePoolMsg(\''+o.id+'\')" style="color:#FF6B6B;font-size:12px">🗑 Удалить</button>':'')+'</div><div style="font-size:14px;margin:10px 0;line-height:1.4">'+esc(o.address)+'</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px">📞 '+esc(o.client_phone)+'</div>'+(isAuthor?'':'<button onclick="showContactWarning(0,\'Попутчику\',\'whatsapp\',\'https://wa.me/'+digits(o.client_phone)+'\')" class="btn-wa" style="width:auto;padding:6px 12px;margin:0;font-size:12px">Написать</button>')+'</div></div>';}).join('');}).catch(function(){feed.innerHTML='<div class="err">Нет интернета</div>';});}
-function submitPoolMsg(){var u=getUser();var msg=document.getElementById('poolMsg').value.trim();if(!msg)return alert('Напишите сообщение');sendOrderSmart({client_phone:u.phone,service_id:'pool_chat',address:msg,status:'NEW'},function(){document.getElementById('poolMsg').value='';toast('Заявка опубликована!');loadPoolFeed();});}
+function submitMarketOrder(){var u=getUser();var need=document.getElementById('mkNeed');var v=need?need.value.trim():'';if(!v)return alert('Напишите, что нужно');var desc=(mkOrigin||'')+' | '+(mkBrand||'')+' | '+v;sendOrderSmart({client_phone:u.phone,service_id:'market_part',hunter:'MARKET',status:'NEW',address:desc,executor_phone:null},function(){if(need)need.value='';showMarketSuccessModal(desc);});}
+function showMarketSuccessModal(desc){var m=document.createElement('div');m.className='modal-overlay';m.style.display='flex';m.id='marketSuccess';m.onclick=function(e){if(e.target===m)m.remove();};m.innerHTML='<div class="modal-content" style="text-align:center"><div style="font-size:48px">✅</div><h2>Объявление опубликовано!</h2><p class="muted">'+esc(desc)+'</p><button class="btn" onclick="document.getElementById(\'marketSuccess\').remove();go(\'orders\')">Мои объявления →</button><button class="btn-ghost" onclick="document.getElementById(\'marketSuccess\').remove()">+ Добавить ещё</button></div>';document.body.appendChild(m);}
+function renderPoolChatInsideMarket(u,app,subTabs){app.innerHTML=subTabs+'<div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div><div class="card"><b>Оставить заявку:</b><textarea id="poolMsg" rows="2" placeholder="Например: Еду с Кудайберга в Кант, есть место." style="margin-top:8px"></textarea><button class="btn" onclick="submitPoolMsg()">Опубликовать</button></div><h3 style="margin-top:24px">Лента объявлений</h3><div id="poolFeed" class="muted">Загрузка...</div>';loadPoolFeed();}
+function loadPoolFeed(){var feed=document.getElementById('poolFeed');if(!feed)return;var u=getUser();supa('orders?service_id=eq.pool_chat&order=created_at.desc&limit=50').then(function(res){if(!res||!res.length){feed.innerHTML='<div class="card" style="text-align:center;padding:20px">Пока нет заявок.</div>';return;}feed.innerHTML=res.map(function(o){var isAuthor=(o.client_phone===u.phone);return '<div class="card" style="border-left:4px solid #2BD46B"><div style="display:flex;justify-content:space-between"><div style="font-size:11px;color:#9B9B9B">'+new Date(o.created_at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div>'+(isAuthor?'<button onclick="deletePoolMsg(\''+o.id+'\')" style="color:#FF6B6B;font-size:12px">🗑 Удалить</button>':'')+'</div><div style="font-size:14px;margin:10px 0">'+esc(o.address)+'</div><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px">📞 '+esc(o.client_phone)+'</div>'+(isAuthor?'':'<button onclick="showContactWarning(0,\'Попутчику\',\'whatsapp\',\'https://wa.me/'+digits(o.client_phone)+'\')" class="btn-wa" style="width:auto;padding:6px 12px;margin:0;font-size:12px">Написать</button>')+'</div></div>';}).join('');}).catch(function(){feed.innerHTML='<div class="err">Нет интернета</div>';});}
+function submitPoolMsg(){var u=getUser();var msg=document.getElementById('poolMsg').value.trim();if(!msg)return alert('Напишите сообщение');sendOrderSmart({client_phone:u.phone,service_id:'pool_chat',address:msg,status:'NEW',executor_phone:null},function(){document.getElementById('poolMsg').value='';toast('Опубликовано!');loadPoolFeed();});}
 function deletePoolMsg(id){if(!confirm('Удалить вашу заявку?'))return;supa('orders?id=eq.'+id,'DELETE').then(function(){loadPoolFeed();});}
-function checkAndShowPoolAlert(){var u=getUser();if(!u)return;var lastShown=localStorage.getItem('kyraan_pool_alert_shown');if(lastShown===new Date().toDateString())return;supa('orders?service_id=eq.pool_chat&order=created_at.desc&limit=1').then(function(res){if(res&&res.length>0){var o=res[0];var timeStr=new Date(o.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});var m='<div id="poolAlertModal" class="modal-overlay" style="display:flex;z-index:2000" onclick="if(event.target===this)closePoolAlert()"><div class="modal-content" style="text-align:center"><div style="font-size:40px">🤝</div><h2 style="color:#2BD46B">Есть попутка!</h2><p class="muted">Водитель недавно оставил объявление ('+timeStr+'):</p><div style="background:#1E1E1E;padding:12px;border-radius:8px;font-size:14px;margin-bottom:20px;text-align:left;border-left:3px solid #E8B84B">'+esc(o.address)+'</div><button onclick="showContactWarning(0,\'Водителю попутки\',\'whatsapp\',\'https://wa.me/'+digits(o.client_phone)+'\')" class="btn-wa">Написать в WhatsApp</button><button class="btn-ghost" onclick="closePoolAlert()">Понятно, скрыть</button></div></div>';document.body.insertAdjacentHTML('beforeend',m);}}).catch(function(){});}
+function checkAndShowPoolAlert(){var u=getUser();if(!u)return;var lastShown=localStorage.getItem('kyraan_pool_alert_shown');if(lastShown===new Date().toDateString())return;supa('orders?service_id=eq.pool_chat&order=created_at.desc&limit=1').then(function(res){if(res&&res.length>0){var o=res[0];var timeStr=new Date(o.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});var m='<div id="poolAlertModal" class="modal-overlay" style="display:flex;z-index:2000" onclick="if(event.target===this)closePoolAlert()"><div class="modal-content" style="text-align:center"><div style="font-size:40px">🤝</div><h2 style="color:#2BD46B">Есть попутка!</h2><p class="muted">Водитель недавно оставил объявление ('+timeStr+'):</p><div style="background:#1E1E1E;padding:12px;border-radius:8px;font-size:14px;margin-bottom:20px;text-align:left;border-left:3px solid #E8B84B">'+esc(o.address)+'</div><div class="warn-banner" style="margin-bottom:12px">⚠️ '+esc(DISCLAIMER)+'</div><button onclick="showContactWarning(0,\'Водителю попутки\',\'whatsapp\',\'https://wa.me/'+digits(o.client_phone)+'\')" class="btn-wa">Написать в WhatsApp</button><button class="btn-ghost" onclick="closePoolAlert()">Понятно, скрыть</button></div></div>';document.body.insertAdjacentHTML('beforeend',m);}}).catch(function(){});}
 function closePoolAlert(){localStorage.setItem('kyraan_pool_alert_shown',new Date().toDateString());var m=document.getElementById('poolAlertModal');if(m)m.remove();}
-function showContactWarning(idx,title,type,link){if(confirm('КЫРАААН — только справочная служба. Договаривайтесь напрямую. Продолжить?')){window.open(link,'_blank');}}
-function closeDelivery(){document.getElementById('deliveryModal').classList.add('hidden');}
-// МЕЖГОРОД
+
 function renderTaxi(u,app){
-  if(taxiView==='form'){
-    if(!isTaxiVerified()){taxiView='verify';renderTaxi(u,app);return;}
-    var fromOpts=CITIES.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');var toOpts=fromOpts;
-    app.innerHTML='<button class="btn-ghost" onclick="taxiView=\'list\';render()">← Назад</button><h1>Опубликовать рейс</h1><div class="card"><div class="badge" style="margin-bottom:10px">✅ Водитель верифицирован</div><label>Откуда</label><select id="tFrom">'+fromOpts+'</select><label>Куда</label><select id="tTo">'+toOpts+'</select><label>Дата и время выезда</label><input id="tDate" type="datetime-local"><label>Свободных мест</label><input id="tPax" type="number" value="3" min="1"><label>Цена за место (сом)</label><input id="tPrice" type="number" placeholder="Например: 500"><div id="tErr" class="err"></div><button class="btn" onclick="submitTaxi()">Опубликовать рейс</button></div>';return;
-  }
-  if(taxiView==='verify'){
-    var waText=encodeURIComponent('Здравствуйте! Хочу пройти верификацию водителя Межгород (КЫРАААН).\n\nМой номер: '+(u.phone||'')+'\n\nОтправляю:\n1) Фото автомобиля\n2) Фото техпаспорта\n3) Фото водительского удостоверения');
-    var waLink='https://wa.me/'+VERIFY_WA+'?text='+waText;
-    app.innerHTML='<button class="btn-ghost" onclick="taxiView=\'list\';render()">← Назад</button><h1>Верификация водителя</h1><p class="muted">Один раз пройдите проверку — дальше публикуйте рейсы свободно.</p><div class="card" style="border:1px solid #E8B84B"><b>Отправьте в WhatsApp на номер:</b><div class="price" style="font-size:18px;margin-top:8px">+996 704 448 998</div><ul class="ver-list"><li>📷 <b>1.</b> Фото автомобиля</li><li>📄 <b>2.</b> Фото техпаспорта</li><li>🪪 <b>3.</b> Фото водительского удостоверения</li></ul><a class="btn-wa" href="'+waLink+'" target="_blank" rel="noopener">Открыть WhatsApp</a><button class="btn" onclick="confirmTaxiVerified()">✅ Я прошёл верификацию</button><p class="small" style="margin-top:10px;line-height:1.4">Нажмите «Я прошёл верификацию» только после подтверждения администратором в WhatsApp. Проверка — один раз.</p></div>';return;
-  }
+  if(taxiView==='form'){if(!isTaxiVerified()){taxiView='verify';renderTaxi(u,app);return;}var fromOpts=CITIES.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');app.innerHTML='<button class="btn-ghost" onclick="taxiView=\'list\';render()">← Назад</button><h1>Опубликовать рейс</h1><div class="card"><div class="badge" style="margin-bottom:10px">✅ Водитель верифицирован</div><label>Откуда</label><select id="tFrom">'+fromOpts+'</select><label>Куда</label><select id="tTo">'+fromOpts+'</select><label>Дата и время выезда</label><input id="tDate" type="datetime-local"><label>Свободных мест</label><input id="tPax" type="number" value="3" min="1"><label>Цена за место (сом)</label><input id="tPrice" type="number" placeholder="Например: 500"><div id="tErr" class="err"></div><button class="btn" onclick="submitTaxi()">Опубликовать рейс</button></div>';return;}
+  if(taxiView==='verify'){var waText=encodeURIComponent('Здравствуйте! Хочу пройти верификацию водителя Межгород (КЫРАААН).\n\nМой номер: '+(u.phone||'')+'\n\nОтправляю:\n1) Фото автомобиля\n2) Фото техпаспорта\n3) Фото водительского удостоверения');var waLink='https://wa.me/'+VERIFY_WA+'?text='+waText;app.innerHTML='<button class="btn-ghost" onclick="taxiView=\'list\';render()">← Назад</button><h1>Верификация водителя</h1><p class="muted">Один раз пройдите проверку — дальше публикуйте рейсы свободно.</p><div class="card" style="border:1px solid #E8B84B"><b>Отправьте в WhatsApp на номер:</b><div class="price" style="font-size:18px;margin-top:8px">+996 704 448 998</div><ul class="ver-list"><li>📷 <b>1.</b> Фото автомобиля</li><li>📄 <b>2.</b> Фото техпаспорта</li><li>🪪 <b>3.</b> Фото водительского удостоверения</li></ul><a class="btn-wa" href="'+waLink+'" target="_blank" rel="noopener">Открыть WhatsApp</a><button class="btn" onclick="confirmTaxiVerified()">✅ Я прошёл верификацию</button></div>';return;}
   var publishBtn='<button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="taxiView=\''+(isTaxiVerified()?'form':'verify')+'\';render()">+ Я еду (Водитель)</button>';
-  app.innerHTML='<div class="flex-between"><h1>Межгород</h1>'+publishBtn+'</div>'+(isTaxiVerified()?'<p class="muted"><span class="badge">✅ Вы верифицированы</span> · Можно публиковать рейсы</p>':'<p class="muted">Чтобы публиковать рейсы, водитель проходит <b>разовую верификацию</b> в WhatsApp.</p>')+'<p class="muted" style="margin-bottom:16px">Рейсы от водителей. Выберите попутную машину и позвоните.</p><div id="taxiList" class="muted">Загрузка...</div>';
-  supa('orders?service_id=eq.intercity_taxi&order=created_at.desc&limit=50').then(function(j){var html=j.length?j.map(function(o){var parts=(o.address||'').split(' | ');return '<div class="card"><div class="flex-between"><b style="font-size:16px">'+esc(parts[0]||'Неизвестно')+'</b><span class="badge">'+esc(o.variant_id||'Время не указано')+'</span></div><div class="flex-between" style="margin-top:8px"><div class="muted">Свободных мест: <b style="color:#fff">'+esc(o.hunter||'1')+'</b></div><div class="price" style="font-size:16px">'+esc(parts[1]||'Договорная')+'</div></div><div style="font-weight:700;margin-top:8px">'+esc(o.client_phone)+'</div><button onclick="showContactWarning(0,\'Водителю межгорода\',\'call\',\'tel:'+digits(o.client_phone)+'\')" class="btn-green">Позвонить</button></div>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет рейсов. Станьте первым водителем!</span></div>';document.getElementById('taxiList').innerHTML=html;}).catch(function(){document.getElementById('taxiList').innerHTML='<div class="err">Нет интернета для загрузки</div>';});
+  app.innerHTML='<div class="flex-between"><h1>Межгород</h1>'+publishBtn+'</div>'+(isTaxiVerified()?'<p class="muted"><span class="badge">✅ Вы верифицированы</span></p>':'<p class="muted">Чтобы публиковать рейсы, водитель проходит <b>разовую верификацию</b> в WhatsApp.</p>')+'<div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div><div id="taxiList" class="muted" style="margin-top:12px">Загрузка...</div>';
+  supa('orders?service_id=eq.intercity_taxi&order=created_at.desc&limit=50').then(function(j){var html=j.length?j.map(function(o){var parts=(o.address||'').split(' | ');return '<div class="card"><div class="flex-between"><b style="font-size:16px">'+esc(parts[0]||'Неизвестно')+'</b><span class="badge">'+esc(o.variant_id||'Время не указано')+'</span></div><div class="flex-between" style="margin-top:8px"><div class="muted">Мест: <b style="color:#fff">'+esc(o.hunter||'1')+'</b></div><div class="price" style="font-size:16px">'+esc(parts[1]||'Договорная')+'</div></div><div style="font-weight:700;margin-top:8px">'+esc(o.client_phone)+'</div><button onclick="showContactWarning(0,\'Водителю межгорода\',\'call\',\'tel:'+digits(o.client_phone)+'\')" class="btn-green">Позвонить</button></div>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет рейсов.</span></div>';document.getElementById('taxiList').innerHTML=html;}).catch(function(){document.getElementById('taxiList').innerHTML='<div class="err">Нет интернета</div>';});
 }
-function confirmTaxiVerified(){if(!confirm('Подтвердите: администратор в WhatsApp уже проверил ваши документы?'))return;setTaxiVerified();toast('Верификация сохранена ✅ Теперь можно публиковать');taxiView='form';render();}
-function submitTaxi(){var u=getUser();if(!isTaxiVerified()){taxiView='verify';render();return;}var from=document.getElementById('tFrom').value;var to=document.getElementById('tTo').value;var date=document.getElementById('tDate').value;var pax=document.getElementById('tPax').value;var price=document.getElementById('tPrice').value.trim();if(from===to){document.getElementById('tErr').textContent='Выберите разные города';return;}if(!date){document.getElementById('tErr').textContent='Укажите дату и время';return;}var priceStr=price?price+' сом':'Договорная';sendOrderSmart({client_phone:u.phone,service_id:'intercity_taxi',address:from+' → '+to+' | '+priceStr,variant_id:new Date(date).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),hunter:String(pax),status:'NEW'},function(){toast('Рейс опубликован ✅');taxiView='list';render();},function(){toast('Сохранено в очереди ⏳');taxiView='list';render();});}
-// ДОСКА
-var AD_CATS=[{id:'buy',label:'Куплю'},{id:'sell',label:'Продам'},{id:'rent',label:'Аренда'},{id:'job',label:'Работа'}];
+function confirmTaxiVerified(){if(!confirm('Подтвердите: администратор в WhatsApp уже проверил ваши документы?'))return;setTaxiVerified();toast('Верификация сохранена ✅');taxiView='form';render();}
+function submitTaxi(){var u=getUser();if(!isTaxiVerified()){taxiView='verify';render();return;}var from=document.getElementById('tFrom').value;var to=document.getElementById('tTo').value;var date=document.getElementById('tDate').value;var pax=document.getElementById('tPax').value;var price=document.getElementById('tPrice').value.trim();if(from===to){document.getElementById('tErr').textContent='Выберите разные города';return;}if(!date){document.getElementById('tErr').textContent='Укажите дату и время';return;}if(new Date(date)<new Date()){document.getElementById('tErr').textContent='Дата уже прошла';return;}var priceStr=price?price+' сом':'Договорная';sendOrderSmart({client_phone:u.phone,service_id:'intercity_taxi',address:from+' → '+to+' | '+priceStr,variant_id:new Date(date).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),hunter:String(pax),status:'NEW',executor_phone:null},function(){toast('Рейс опубликован ✅');taxiView='list';render();},function(){toast('Сохранено в очереди ⏳');taxiView='list';render();});}
 function renderAds(u,app){
-  if(adsView==='form'){
-    app.innerHTML='<button class="btn-ghost" onclick="adsView=\'list\';render()">← Назад</button><h1>Новое объявление</h1><div class="card"><label>Категория</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+AD_CATS.map(function(c){return '<button class="chip '+(pickedAdCat===c.id?'on':'')+'" onclick="pickedAdCat=\''+c.id+'\';render()">'+c.label+'</button>';}).join('')+'</div><label>Заголовок *</label><input id="adTitle" placeholder="Например: Продам iPhone 13"><label>Описание</label><textarea id="adDesc" rows="3" placeholder="Состояние, цена, город"></textarea><label>Цена (сом)</label><input id="adPrice" type="number" placeholder="0"><div id="adErr" class="err"></div><button class="btn" onclick="submitAd()">Опубликовать</button></div>';return;
-  }
-  app.innerHTML='<div class="flex-between"><h1>Доска</h1><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="adsView=\'form\';pickedAdCat=\'sell\';render()">+ Подать</button></div><div style="display:flex;flex-wrap:wrap;margin-top:10px"><button class="chip '+(adsFilter==='all'?'on':'')+'" onclick="adsFilter=\'all\';render()">Все</button>'+AD_CATS.map(function(c){return '<button class="chip '+(adsFilter===c.id?'on':'')+'" onclick="adsFilter=\''+c.id+'\';render()">'+c.label+'</button>';}).join('')+'</div><div id="adsList" class="muted" style="margin-top:12px">Загрузка...</div>';
-  var q='orders?service_id=eq.board_ad&order=created_at.desc&limit=50';supa(q).then(function(j){var list=j;if(adsFilter!=='all')list=list.filter(function(o){return o.variant_id===adsFilter;});var html=list.length?list.map(function(o){return '<div class="card"><div class="flex-between"><b>'+esc(o.address||'Объявление')+'</b><span class="badge">'+esc(o.variant_id||'')+'</span></div><div class="muted" style="margin-top:6px">'+esc(o.hunter||'')+'</div><div style="font-weight:700;margin-top:8px">'+esc(o.client_phone)+'</div><button onclick="showContactWarning(0,\'Автору\',\'call\',\'tel:'+digits(o.client_phone)+'\')" class="btn-green">Позвонить</button></div>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';document.getElementById('adsList').innerHTML=html;}).catch(function(){document.getElementById('adsList').innerHTML='<div class="err">Нет интернета</div>';});
+  if(adsView==='form'){app.innerHTML='<button class="btn-ghost" onclick="adsView=\'list\';render()">← Назад</button><h1>Новое объявление</h1><div class="card"><label>Категория</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+AD_CATS.map(function(c){return '<button class="chip '+(pickedAdCat===c.id?'on':'')+'" onclick="pickedAdCat=\''+c.id+'\';render()">'+c.label+'</button>';}).join('')+'</div><label>Заголовок *</label><input id="adTitle" placeholder="Например: Продам iPhone 13"><label>Описание</label><textarea id="adDesc" rows="3" placeholder="Состояние, цена, город"></textarea><label>Цена (сом)</label><input id="adPrice" type="number" placeholder="0"><div id="adErr" class="err"></div><button class="btn" onclick="submitAd()">Опубликовать</button></div>';return;}
+  app.innerHTML='<div class="flex-between"><h1>Доска</h1><button class="btn" style="width:auto;margin:0;padding:12px 18px" onclick="adsView=\'form\';pickedAdCat=\'sell\';render()">+ Подать</button></div><div class="warn-banner">⚠️ '+esc(DISCLAIMER)+'</div><div style="display:flex;flex-wrap:wrap;margin-top:10px"><button class="chip '+(adsFilter==='all'?'on':'')+'" onclick="adsFilter=\'all\';render()">Все</button>'+AD_CATS.map(function(c){return '<button class="chip '+(adsFilter===c.id?'on':'')+'" onclick="adsFilter=\''+c.id+'\';render()">'+c.label+'</button>';}).join('')+'</div><div id="adsList" class="muted" style="margin-top:12px">Загрузка...</div>';
+  supa('orders?service_id=eq.board_ad&order=created_at.desc&limit=50').then(function(j){var list=j;if(adsFilter!=='all')list=list.filter(function(o){return o.variant_id===adsFilter;});document.getElementById('adsList').innerHTML=list.length?list.map(function(o){return '<div class="card"><div class="flex-between"><b>'+esc(o.address||'Объявление')+'</b><span class="badge">'+esc(o.variant_id||'')+'</span></div><div class="muted" style="margin-top:6px">'+esc(o.hunter||'')+'</div><div style="font-weight:700;margin-top:8px">'+esc(o.client_phone)+'</div><button onclick="showContactWarning(0,\'Автору\',\'call\',\'tel:'+digits(o.client_phone)+'\')" class="btn-green">Позвонить</button></div>';}).join(''):'<div class="card" style="text-align:center"><span class="muted">Пока нет объявлений.</span></div>';}).catch(function(){document.getElementById('adsList').innerHTML='<div class="err">Нет интернета</div>';});
 }
-function submitAd(){var u=getUser();var t=document.getElementById('adTitle').value.trim();if(!t){document.getElementById('adErr').textContent='Введите заголовок';return;}var d=document.getElementById('adDesc').value.trim();var p=document.getElementById('adPrice').value.trim();sendOrderSmart({client_phone:u.phone,service_id:'board_ad',variant_id:pickedAdCat||'sell',address:t,hunter:(d||'')+' | Цена: '+(p?p+' сом':'Договорная'),status:'NEW'},function(){toast('Опубликовано ✅');adsView='list';render();});}
-// ЗАКАЗЫ
-function renderOrders(u,app){
-  app.innerHTML='<h1>Мои заказы</h1><p class="muted">История ваших заявок</p><div id="ordersList" class="muted">Загрузка...</div>';
-  supa('orders?client_phone=eq.'+encodeURIComponent(u.phone)+'&order=created_at.desc&limit=50').then(function(j){if(!j.length){document.getElementById('ordersList').innerHTML='<div class="card" style="text-align:center"><span class="muted">Пока нет заказов.</span></div>';return;}document.getElementById('ordersList').innerHTML=j.map(function(o){return '<div class="card"><div class="flex-between"><b>'+esc(SERVICES[o.service_id]||o.service_id||'Заявка')+'</b><span class="badge">'+esc(o.status||'NEW')+'</span></div><div class="muted" style="margin-top:6px">'+esc(o.address||'')+' '+(o.variant_id?'· '+esc(o.variant_id):'')+'</div><div class="small" style="margin-top:6px">'+new Date(o.created_at).toLocaleString('ru-RU')+'</div></div>';}).join('');}).catch(function(){var q=getQueue();document.getElementById('ordersList').innerHTML=q.length?'<div class="card">⏳ В очереди: '+q.length+' заявок — уйдут сами при интернете</div>':'<div class="err">Нет интернета</div>';});
-}
+function submitAd(){var u=getUser();var t=document.getElementById('adTitle').value.trim();if(!t){document.getElementById('adErr').textContent='Введите заголовок';return;}var d=document.getElementById('adDesc').value.trim();var p=document.getElementById('adPrice').value.trim();sendOrderSmart({client_phone:u.phone,service_id:'board_ad',variant_id:pickedAdCat||'sell',address:t,hunter:(d||'')+' | Цена: '+(p?p+' сом':'Договорная'),status:'NEW',executor_phone:null},function(){toast('Опубликовано ✅');adsView='list';render();},function(){toast('Сохранено в очереди ⏳');adsView='list';render();});}
+
 render();
 </script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
